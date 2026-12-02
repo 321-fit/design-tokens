@@ -1,5 +1,12 @@
 package com.fit321.fitui.v3.components
 
+import androidx.compose.runtime.Stable
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.Placeholder
@@ -181,6 +188,8 @@ fun FitDoorTile(
     /** `.cd-d-ok-dot` — a small dot ahead of the meta line, in its own colour. */
     metaDot: Color? = null,
     attention: Boolean = false,
+    /** Door tiles side by side share one title size, so a shrunk title never sits beside a full one. */
+    group: FitDoorTileGroup? = null,
     icon: @Composable () -> Unit,
 ) {
     val palette = LocalFitV3Palette.current
@@ -206,13 +215,19 @@ fun FitDoorTile(
                 }
             }
             val chevron = "chevron"
+            val text = buildAnnotatedString {
+                append(title)
+                // No-break: the chevron wraps with the last word instead of alone on a line.
+                append('\u00A0')
+                appendInlineContent(chevron, ">")
+            }
+            // The title at 15sp, a half step smaller at a time — never under 13 — until the chevron
+            // sits on a line with the last word: on a narrow phone "Payments" fits but
+            // "Payments ›" does not, and a chevron alone on a line reads as broken layout.
+            var size by remember(title) { mutableFloatStateOf(DOOR_TITLE_MAX) }
+            var fitted by remember(title) { mutableStateOf(false) }
             Text(
-                text = buildAnnotatedString {
-                    append(title)
-                    // No-break: the chevron wraps with the last word instead of alone on a line.
-                    append('\u00A0')
-                    appendInlineContent(chevron, ">")
-                },
+                text = text,
                 inlineContent = mapOf(
                     chevron to InlineTextContent(
                         Placeholder(14.sp, 14.sp, PlaceholderVerticalAlign.TextCenter),
@@ -224,9 +239,21 @@ fun FitDoorTile(
                         )
                     },
                 ),
-                style = FitV3Type.rowValue,
+                style = FitV3Type.rowValue.copy(fontSize = minOf(size, group?.titleSize ?: size).sp),
                 color = palette.textPrimary,
-                modifier = Modifier.padding(start = 12.dp),
+                onTextLayout = { layout ->
+                    val chevronLine = layout.getLineForOffset(title.length + 1)
+                    val fits = layout.getLineStart(chevronLine) < title.length && layout.lineCount <= 2
+                    if (!fits && size > DOOR_TITLE_MIN) {
+                        size -= 0.5f
+                    } else {
+                        fitted = true
+                        group?.let { it.titleSize = minOf(it.titleSize, size) }
+                    }
+                },
+                modifier = Modifier
+                    .padding(start = 12.dp)
+                    .drawWithContent { if (fitted) drawContent() },
             )
         }
         if (meta != null) {
@@ -251,6 +278,17 @@ fun FitDoorTile(
         }
     }
 }
+
+@Stable
+class FitDoorTileGroup {
+    internal var titleSize by mutableFloatStateOf(DOOR_TITLE_MAX)
+}
+
+@Composable
+fun rememberFitDoorTileGroup(): FitDoorTileGroup = remember { FitDoorTileGroup() }
+
+private const val DOOR_TITLE_MAX = 15f
+private const val DOOR_TITLE_MIN = 13f
 
 @Composable
 fun FitFaceStack(
