@@ -110,6 +110,9 @@ data class FitV3Palette(
     /** `.fit-fab-item` — a speed-dial pill: the ⋯ menu's glass on tinted, white on light. */
     val fabItemFill: Color,
     val fabItemEdge: Color,
+    /** `.ms-tag.fam` — the Family tag on a family member's chat: pink on the rework, deeper on light. */
+    val familyTagFill: Color = Color(0x33F06A8A),
+    val familyTagInk: Color = Color(0xFFFF9DB3),
 )
 
 object FitV3Colors {
@@ -244,6 +247,8 @@ object FitV3Colors {
         surface = FitColors.Gray.white,
         surfaceHairline = Color.Transparent,
         surfaceLifted = true,
+        familyTagFill = Color(0x24F06A8A),
+        familyTagInk = Color(0xFFC0335A),
         raised = FitColors.Gray.g100,
         raisedOnCanvas = Color(0xBFFFFFFF),
         quietLift = Color(0x123C3C43),

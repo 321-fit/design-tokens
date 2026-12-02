@@ -347,7 +347,9 @@ fun FitParticipant(
     pendingLabel: String? = null,
     isYou: Boolean = false,
     onTap: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Quiet text after the name on the same line — e.g. a child's age, "· 9". */
+    nameSuffix: String? = null,
 ) {
     val theme = LocalFitTheme.current
 
@@ -412,11 +414,21 @@ fun FitParticipant(
         }
 
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                name,
-                style = FitFont.body2.copy(fontWeight = FontWeight.Medium),
-                color = nameColor
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    name,
+                    style = FitFont.body2.copy(fontWeight = FontWeight.Medium),
+                    color = nameColor
+                )
+                if (nameSuffix != null) {
+                    Text(
+                        " $nameSuffix",
+                        style = FitFont.body2.copy(fontWeight = FontWeight.Normal),
+                        color = theme.textTertiary,
+                        maxLines = 1
+                    )
+                }
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(FitSpacing.sp1)

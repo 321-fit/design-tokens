@@ -40,6 +40,9 @@ object FitV3Geometry {
     val tileRadius = 18.dp
     val tilePadding = 14.dp
     val tileGap = 10.dp
+    /** `.cd-d-biz-plate` — a door tile's plate. */
+    val doorTilePlate = 36.dp
+    val doorTilePlateRadius = 11.dp
     val smallPlate = 34.dp
     val smallPlateRadius = 10.dp
     val sessionCardRadius = 18.dp
