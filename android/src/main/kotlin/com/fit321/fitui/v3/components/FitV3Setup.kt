@@ -500,15 +500,33 @@ private fun Modifier.fitBreathing(on: Boolean, shape: androidx.compose.ui.graphi
     }
 }
 
-/** `.cd-sp-step` — the number of one how-it-works step, a teal ring around it. */
+/**
+ * `.cd-sp-step` — the number of one how-it-works step, a teal ring around it. A [done] step is
+ * filled teal with a check instead of its number.
+ */
 @Composable
-fun FitStepBadge(number: Int, modifier: Modifier = Modifier) {
+fun FitStepBadge(number: Int, modifier: Modifier = Modifier, done: Boolean = false) {
     Box(
         modifier = modifier
             .size(FitV3Geometry.stepBadge)
-            .border(1.5.dp, FitV3Colors.stepBadgeRing, CircleShape),
+            .then(
+                if (done) {
+                    Modifier.background(FitColors.Teal.t500, CircleShape)
+                } else {
+                    Modifier.border(1.5.dp, FitV3Colors.stepBadgeRing, CircleShape)
+                },
+            ),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = number.toString(), style = FitV3Type.stepBadge, color = FitColors.Teal.t500)
+        if (done) {
+            Icon(
+                painter = painterResource(R.drawable.ic_fit_check),
+                contentDescription = null,
+                tint = FitColors.Gray.g900,
+                modifier = Modifier.size(16.dp),
+            )
+        } else {
+            Text(text = number.toString(), style = FitV3Type.stepBadge, color = FitColors.Teal.t500)
+        }
     }
 }

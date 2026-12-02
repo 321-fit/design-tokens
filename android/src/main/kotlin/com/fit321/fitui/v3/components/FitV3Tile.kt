@@ -1,5 +1,11 @@
 package com.fit321.fitui.v3.components
 
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -155,6 +161,93 @@ fun FitCountTile(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 3.dp),
             )
+        }
+    }
+}
+
+/**
+ * `.cd-d-biz` — a door to a whole area of the business: a plate and the title with a chevron on
+ * one line, one meta line under them. The meta line is left out when its source failed, rather
+ * than saying something wrong. [attention] is `.cd-d-pay-action`: the area needs the person,
+ * so the tile wears the yellow perimeter and so do its plate and meta line.
+ */
+@Composable
+fun FitDoorTile(
+    title: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    meta: String? = null,
+    metaColor: Color? = null,
+    /** `.cd-d-ok-dot` — a small dot ahead of the meta line, in its own colour. */
+    metaDot: Color? = null,
+    attention: Boolean = false,
+    icon: @Composable () -> Unit,
+) {
+    val palette = LocalFitV3Palette.current
+    val shape = RoundedCornerShape(FitV3Geometry.tileRadius)
+    val surface = if (attention) {
+        Modifier.fitV3Surface(shape, fill = palette.attentionTint, hairline = palette.perimeterAttention)
+    } else {
+        Modifier.fitV3Surface(shape)
+    }
+    Column(
+        modifier = modifier
+            .then(surface)
+            .clip(shape)
+            .clickable { onClick() }
+            .padding(horizontal = 14.dp, vertical = 16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            FitRowPlate(size = FitV3Geometry.doorTilePlate, radius = FitV3Geometry.doorTilePlateRadius) {
+                if (attention) {
+                    CompositionLocalProvider(LocalContentColor provides palette.perimeterAttention) { icon() }
+                } else {
+                    icon()
+                }
+            }
+            val chevron = "chevron"
+            Text(
+                text = buildAnnotatedString {
+                    append(title)
+                    // No-break: the chevron wraps with the last word instead of alone on a line.
+                    append('\u00A0')
+                    appendInlineContent(chevron, ">")
+                },
+                inlineContent = mapOf(
+                    chevron to InlineTextContent(
+                        Placeholder(14.sp, 14.sp, PlaceholderVerticalAlign.TextCenter),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_fit_chevron_right),
+                            contentDescription = null,
+                            tint = palette.textTertiary,
+                        )
+                    },
+                ),
+                style = FitV3Type.rowValue,
+                color = palette.textPrimary,
+                modifier = Modifier.padding(start = 12.dp),
+            )
+        }
+        if (meta != null) {
+            Row(
+                modifier = Modifier.padding(top = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (metaDot != null) {
+                    Box(
+                        modifier = Modifier
+                            .padding(end = 6.dp)
+                            .size(7.dp)
+                            .background(metaDot, CircleShape),
+                    )
+                }
+                Text(
+                    text = meta,
+                    style = FitV3Type.rowSub,
+                    color = metaColor ?: if (attention) palette.perimeterAttention else palette.textTertiary,
+                )
+            }
         }
     }
 }
