@@ -94,16 +94,21 @@ fun FitGroupFaces(
 
 /** `.ms-tag` — a word about what a row is, carried on the row's own plate. */
 @Composable
-fun FitRowTag(text: String, modifier: Modifier = Modifier) {
+fun FitRowTag(text: String, modifier: Modifier = Modifier, tone: FitRowTagTone = FitRowTagTone.Neutral) {
     val palette = LocalFitV3Palette.current
+    val fill = if (tone == FitRowTagTone.Family) palette.familyTagFill else palette.raised
+    val ink = if (tone == FitRowTagTone.Family) palette.familyTagInk else palette.textSecondary
     Box(
         modifier = modifier
-            .background(palette.raised, RoundedCornerShape(TAG_RADIUS))
+            .background(fill, RoundedCornerShape(TAG_RADIUS))
             .padding(horizontal = TAG_PADDING_H, vertical = TAG_PADDING_V),
     ) {
-        Text(text = text, style = FitV3Type.rowTag, color = palette.textSecondary, maxLines = 1)
+        Text(text = text, style = FitV3Type.rowTag, color = ink, maxLines = 1)
     }
 }
+
+/** Neutral for a kind of chat ("Group"); Family for a family member's 1:1. */
+enum class FitRowTagTone { Neutral, Family }
 
 private const val FACE_RATIO = 0.625f
 private const val FACE_INK_RATIO = 0.36f
