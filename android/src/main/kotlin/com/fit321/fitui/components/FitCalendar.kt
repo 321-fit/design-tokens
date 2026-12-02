@@ -244,7 +244,9 @@ fun FitCalEvent(
      */
     neutralFill: Boolean = false,
     onTap: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Drawn before the title on the same line — e.g. a family member's name pill on a shared calendar. */
+    titleLeading: (@Composable () -> Unit)? = null,
 ) {
     val theme = LocalFitTheme.current
     val tier = FitCalEventTier.from(height)
@@ -361,7 +363,8 @@ fun FitCalEvent(
                     tier = tier,
                     titleColor = theme.textPrimary,
                     secondary = theme.textSecondary,
-                    tertiary = theme.textTertiary
+                    tertiary = theme.textTertiary,
+                    titleLeading = titleLeading,
                 )
             }
         }
@@ -429,7 +432,8 @@ private fun RowScope.FitCalEventContent(
     tier: FitCalEventTier,
     titleColor: Color,
     secondary: Color,
-    tertiary: Color
+    tertiary: Color,
+    titleLeading: (@Composable () -> Unit)? = null,
 ) {
     // Cross-role tiles hide status pill — actions belong to the other role.
     // Custom events are stateless — no 6-status lifecycle.
@@ -466,6 +470,10 @@ private fun RowScope.FitCalEventContent(
                         modifier = Modifier.weight(1f),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        if (titleLeading != null) {
+                            titleLeading()
+                            Spacer(Modifier.width(4.dp))
+                        }
                         Text(
                             title,
                             style = FitFont.body2.copy(fontSize = 10.sp, fontWeight = FontWeight.Medium),
@@ -484,6 +492,10 @@ private fun RowScope.FitCalEventContent(
             }
             FitCalEventTier.Compact, FitCalEventTier.Standard -> {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (titleLeading != null) {
+                        titleLeading()
+                        Spacer(Modifier.width(6.dp))
+                    }
                     Text(
                         title,
                         style = FitFont.body2.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium),
