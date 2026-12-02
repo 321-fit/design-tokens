@@ -184,6 +184,12 @@ fun FitDoorTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     meta: String? = null,
+    /**
+     * In place of [meta], a line of separate facts — "3 sessions", "2 packages". One line with a
+     * dot between them when it fits; otherwise one fact per line, no dot, and never a number
+     * parted from its word.
+     */
+    metaParts: List<String> = emptyList(),
     metaColor: Color? = null,
     /** `.cd-d-ok-dot` — a small dot ahead of the meta line, in its own colour. */
     metaDot: Color? = null,
@@ -256,7 +262,10 @@ fun FitDoorTile(
                     .drawWithContent { if (fitted) drawContent() },
             )
         }
-        if (meta != null) {
+        val parts = metaParts.ifEmpty { listOfNotNull(meta) }.map { it.replace(' ', '\u00A0') }
+        if (parts.isNotEmpty()) {
+            var stacked by remember(parts) { mutableStateOf(false) }
+            var settled by remember(parts) { mutableStateOf(parts.size < 2) }
             Row(
                 modifier = Modifier.padding(top = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -270,9 +279,13 @@ fun FitDoorTile(
                     )
                 }
                 Text(
-                    text = meta,
+                    text = parts.joinToString(if (stacked) "\n" else " · "),
                     style = FitV3Type.rowSub,
                     color = metaColor ?: if (attention) palette.perimeterAttention else palette.textTertiary,
+                    onTextLayout = { layout ->
+                        if (!stacked && parts.size > 1 && layout.lineCount > 1) stacked = true else settled = true
+                    },
+                    modifier = Modifier.drawWithContent { if (settled) drawContent() },
                 )
             }
         }
