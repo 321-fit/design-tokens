@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -60,11 +61,11 @@ fun FitIconPlate(
     val shape = RoundedCornerShape(FitRadius.sm)
 
     val (bg, fg) = when (tone) {
-        FitIconPlateTone.Info    -> theme.bgInfoSubtle    to FitColors.Blue.b500
-        FitIconPlateTone.Success -> theme.bgSuccessSubtle to FitColors.Teal.t500
-        FitIconPlateTone.Warning -> theme.bgWarningSubtle to FitColors.Yellow.y400
-        FitIconPlateTone.Error   -> theme.bgErrorSubtle   to FitColors.Red.r400
-        FitIconPlateTone.Brand   -> theme.bgBrandSubtle   to FitColors.brandPrimary
+        FitIconPlateTone.Info    -> theme.bgInfoSubtle    to FitInk.blue
+        FitIconPlateTone.Success -> theme.bgSuccessSubtle to FitInk.teal
+        FitIconPlateTone.Warning -> theme.bgWarningSubtle to FitInk.yellow
+        FitIconPlateTone.Error   -> theme.bgErrorSubtle   to FitInk.red
+        FitIconPlateTone.Brand   -> theme.bgBrandSubtle   to FitInk.blue
         FitIconPlateTone.Neutral -> theme.surfaceHigher   to theme.textSecondary
     }
 

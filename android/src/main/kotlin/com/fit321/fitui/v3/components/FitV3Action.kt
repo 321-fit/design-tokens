@@ -79,25 +79,31 @@ fun RowScope.FitActionCircle(
 ) {
     val palette = LocalFitV3Palette.current
     val fill: Brush? = when (style) {
-        FitActionCircleStyle.Primary -> Brush.verticalGradient(colorStops = palette.ctaStops.toTypedArray())
+        // `.fit-action-circle--primary` — the white CTA on the dark looks; light keeps the brand
+        // gradient (only buttons and the FAB turn graphite there).
+        FitActionCircleStyle.Primary -> if (palette.look.isDark) {
+            Brush.verticalGradient(colorStops = palette.ctaStops.toTypedArray())
+        } else {
+            FitColors.brandGradient
+        }
         FitActionCircleStyle.Danger -> SolidColor(palette.textError)
         else -> null
     }
     val border = when (style) {
         FitActionCircleStyle.Outline -> palette.circleOutline
-        FitActionCircleStyle.Ask -> FitColors.Teal.t500
+        FitActionCircleStyle.Ask -> palette.accent
         else -> null
     }
     val ink = when (style) {
-        FitActionCircleStyle.Primary -> palette.ctaLabel
+        FitActionCircleStyle.Primary -> if (palette.look.isDark) palette.ctaLabel else FitColors.Gray.white
         FitActionCircleStyle.Danger -> FitColors.Gray.white
-        FitActionCircleStyle.Ask -> FitColors.Teal.t500
+        FitActionCircleStyle.Ask -> palette.accent
         FitActionCircleStyle.Outline -> palette.textPrimary
     }
     val labelColor = when (style) {
         FitActionCircleStyle.Primary -> palette.actionPrimaryLabel
         FitActionCircleStyle.Danger -> palette.textError
-        FitActionCircleStyle.Ask -> FitColors.Teal.t500
+        FitActionCircleStyle.Ask -> palette.accent
         FitActionCircleStyle.Outline -> palette.textPrimary
     }
     Column(
@@ -221,8 +227,8 @@ fun FitNeedsChip(
     val shape = RoundedCornerShape(FitV3Geometry.chipRadius)
     val dot = when (tone) {
         FitNeedsTone.Money -> palette.textError
-        FitNeedsTone.Question -> FitColors.brandPrimary
-        FitNeedsTone.Review -> FitColors.Yellow.y400
+        FitNeedsTone.Question -> palette.accentBlue
+        FitNeedsTone.Review -> palette.warningInk
         FitNeedsTone.Waiting -> FitColors.Gray.g500
         null -> Color.Transparent
     }

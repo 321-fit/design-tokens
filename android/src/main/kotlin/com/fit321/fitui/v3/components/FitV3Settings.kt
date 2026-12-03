@@ -54,7 +54,7 @@ fun FitToggle(
 ) {
     val palette = LocalFitV3Palette.current
     val track by animateColorAsState(
-        targetValue = if (checked) FitColors.Teal.t500 else palette.raised,
+        targetValue = if (checked) palette.accent else palette.raised,
         label = "toggleTrack",
     )
     val knobOffset by animateDpAsState(
@@ -230,7 +230,7 @@ fun FitStars(
                     if (index < rating) R.drawable.ic_fit_star_filled else R.drawable.ic_fit_star,
                 ),
                 contentDescription = null,
-                tint = if (index < rating) FitColors.Yellow.y400 else palette.divider,
+                tint = if (index < rating) palette.warningInk else palette.divider,
                 modifier = Modifier.size(13.dp),
             )
         }

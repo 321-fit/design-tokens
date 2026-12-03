@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -87,12 +88,12 @@ fun RowScope.FitActionCircle(
 
     val glyph: Color = when (role) {
         FitActionCircleRole.Primary, FitActionCircleRole.Danger -> FitColors.Gray.white
-        FitActionCircleRole.Ask -> FitColors.Teal.t500
+        FitActionCircleRole.Ask -> FitInk.teal
         FitActionCircleRole.Neutral -> theme.textPrimary
     }
     val caption: Color = when (role) {
-        FitActionCircleRole.Primary -> FitColors.brandPrimary
-        FitActionCircleRole.Danger -> FitColors.Red.r400
+        FitActionCircleRole.Primary -> FitInk.blue
+        FitActionCircleRole.Danger -> FitInk.red
         else -> theme.textPrimary
     }
 
@@ -115,9 +116,9 @@ fun RowScope.FitActionCircle(
                         FitActionCircleRole.Primary ->
                             Modifier.background(FitColors.brandGradient, CircleShape)
                         FitActionCircleRole.Danger ->
-                            Modifier.background(FitColors.Red.r400, CircleShape)
+                            Modifier.background(FitInk.red, CircleShape)
                         FitActionCircleRole.Ask ->
-                            Modifier.border(BorderStroke(1.5.dp, FitColors.Teal.t500), CircleShape)
+                            Modifier.border(BorderStroke(1.5.dp, FitInk.teal), CircleShape)
                         FitActionCircleRole.Neutral ->
                             Modifier.border(BorderStroke(1.5.dp, FitColors.Gray.g500), CircleShape)
                     }

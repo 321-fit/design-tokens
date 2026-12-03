@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -324,7 +325,7 @@ fun FitTicket(
         ) {
             FitAvatar(initials = coachInitials, size = FitAvatarSize.Sm)
             Text(coachName, style = FitFont.body2.copy(fontWeight = FontWeight.Medium), color = theme.textPrimary, modifier = Modifier.weight(1f))
-            Text(price, style = FitFont.button2, color = FitColors.Teal.t500)
+            Text(price, style = FitFont.button2, color = FitInk.teal)
         }
     }
 }

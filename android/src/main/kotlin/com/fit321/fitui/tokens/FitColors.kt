@@ -39,6 +39,8 @@ object FitColors {
         val t400 = Color(0xFF22F7B7)
         val t500 = Color(0xFF05E0A6)
         val t600 = Color(0xFF08B48F)
+        /** The light theme's teal: text on white and on the light canvas clears 4.5:1. */
+        val t700 = Color(0xFF067A62)
     }
 
     // Self-paced is the third training type, and the palette had no hue left for it:
@@ -54,6 +56,8 @@ object FitColors {
     object Red {
         val r50  = Color(0xFFFFF0F0)
         val r400 = Color(0xFFF05C5B)
+        /** The light theme's red: one step darker than 400 so text clears 4.5:1. */
+        val r600 = Color(0xFFC4302F)
         val r700 = Color(0xFFAB081F)
         val r900 = Color(0xFF610315)
     }
@@ -62,6 +66,7 @@ object FitColors {
         val y50  = Color(0xFFFFF8DB)
         val y400 = Color(0xFFF7C948)
         val y600 = Color(0xFFDE911D)
+        val y800 = Color(0xFFB44D12)
         val y900 = Color(0xFF8D2B0A)
     }
 
@@ -69,6 +74,7 @@ object FitColors {
         val g50  = Color(0xFFEAFBEB)
         val g400 = Color(0xFF51CA58)
         val g500 = Color(0xFF36B03D)
+        val g800 = Color(0xFF05610D)
         val g900 = Color(0xFF004806)
     }
 

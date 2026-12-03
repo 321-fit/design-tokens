@@ -1,5 +1,7 @@
 package com.fit321.fitui.v3.components
 
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -135,7 +137,10 @@ fun BoxScope.FitFabDial(
                 .size(FabSize)
                 .shadow(if (light) 10.dp else 14.dp, CircleShape)
                 .clip(CircleShape)
-                .background(FitColors.Gray.white, CircleShape)
+                .background(
+                    if (light) Brush.verticalGradient(palette.ctaStops.map { it.second }) else SolidColor(FitColors.Gray.white),
+                    CircleShape,
+                )
                 .clickable { onExpandedChange(!expanded) }
                 .semantics { (if (expanded) closeLabel else openLabel)?.let { contentDescription = it } },
             contentAlignment = Alignment.Center,
@@ -143,7 +148,7 @@ fun BoxScope.FitFabDial(
             Icon(
                 painter = painterResource(R.drawable.ic_fit_plus),
                 contentDescription = null,
-                tint = FabInk,
+                tint = if (light) palette.ctaLabel else FabInk,
                 modifier = Modifier.size(24.dp).rotate(turn),
             )
         }

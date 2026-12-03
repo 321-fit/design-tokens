@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -94,7 +95,7 @@ fun FitVideoUploadCard(
         }
         is FitVideoUploadCardState.Uploading,
         is FitVideoUploadCardState.Processing -> {
-            borderColor = FitColors.warning
+            borderColor = FitInk.yellow
             borderWidth = 1.dp
             backgroundColor = theme.bgWarningSubtle
         }
@@ -104,7 +105,7 @@ fun FitVideoUploadCard(
             backgroundColor = theme.surfaceHigher
         }
         is FitVideoUploadCardState.Errored -> {
-            borderColor = FitColors.error
+            borderColor = FitInk.red
             borderWidth = 1.dp
             backgroundColor = theme.bgErrorSubtle
         }
@@ -218,7 +219,7 @@ private fun BoxScope.UploadingSlot(
                 modifier = Modifier
                     .fillMaxWidth(clamped)
                     .fillMaxSize()
-                    .background(FitColors.warning)
+                    .background(FitInk.yellow)
             )
         }
         Spacer(Modifier.height(6.dp))
@@ -240,14 +241,14 @@ private fun BoxScope.ProcessingSlot(theme: FitColors.Theme) {
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         CircularProgressIndicator(
-            color = FitColors.warning,
+            color = FitInk.yellow,
             strokeWidth = 2.5.dp,
             modifier = Modifier.size(28.dp)
         )
         Text(
             "Processing your video…",
             style = FitFont.body1.copy(fontWeight = FontWeight.Medium, fontSize = 14.sp),
-            color = FitColors.warning,
+            color = FitInk.yellow,
             textAlign = TextAlign.Center
         )
         Text(
@@ -298,7 +299,7 @@ private fun BoxScope.ErroredSlot(
         Icon(
             Icons.Default.Warning,
             contentDescription = null,
-            tint = FitColors.error,
+            tint = FitInk.red,
             modifier = Modifier.size(32.dp)
         )
         Text(
@@ -310,7 +311,7 @@ private fun BoxScope.ErroredSlot(
         Text(
             "Try a different file",
             style = FitFont.body1.copy(fontWeight = FontWeight.Medium, fontSize = 14.sp),
-            color = FitColors.error,
+            color = FitInk.red,
             textAlign = TextAlign.Center
         )
         if (errorCode != null) {

@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -105,12 +106,12 @@ fun FitMaturityProgress(
                 Text(
                     learnMoreLabel,
                     style = FitFont.footnote.copy(fontWeight = FontWeight.Medium),
-                    color = FitColors.brandPrimary
+                    color = FitInk.blue
                 )
                 Icon(
                     ImageVector.vectorResource(R.drawable.ic_fit_chevron_right),
                     contentDescription = null,
-                    tint = FitColors.brandPrimary,
+                    tint = FitInk.blue,
                     modifier = Modifier.size(13.dp)
                 )
             }
@@ -129,7 +130,7 @@ private fun CriterionRow(c: FitMaturityCriterion) {
             modifier = Modifier
                 .size(18.dp)
                 .background(
-                    if (c.done) FitColors.Teal.t500 else Color.Transparent,
+                    if (c.done) FitInk.teal else Color.Transparent,
                     CircleShape
                 )
                 .then(

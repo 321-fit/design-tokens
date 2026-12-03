@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -124,13 +125,13 @@ fun FitReviewCard(
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = null,
-                        tint = FitColors.brandPrimary,
+                        tint = FitInk.blue,
                         modifier = Modifier.size(28.dp)
                     )
                     Text(
                         "Show all ${data.total} reviews",
                         style = FitFont.button2,
-                        color = FitColors.brandPrimary
+                        color = FitInk.blue
                     )
                 }
             }
@@ -145,7 +146,7 @@ private fun StarRow(filled: Int, total: Int, theme: com.fit321.fitui.tokens.FitC
             Icon(
                 ImageVector.vectorResource(R.drawable.ic_fit_star_filled),
                 contentDescription = null,
-                tint = if (i < filled) FitColors.Teal.t500 else theme.textTertiary,
+                tint = if (i < filled) FitInk.teal else theme.textTertiary,
                 modifier = Modifier.size(12.dp)
             )
         }

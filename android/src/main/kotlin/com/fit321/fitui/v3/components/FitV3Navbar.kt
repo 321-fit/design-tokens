@@ -61,7 +61,7 @@ fun <T> FitV3Navbar(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(pill)
-                        .then(if (active) Modifier.background(FitColors.selectionGradient, pill) else Modifier)
+                        .then(if (active) Modifier.background(palette.navbarActiveFill, pill) else Modifier)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -84,7 +84,7 @@ fun <T> FitV3Navbar(
                             .size(12.dp)
                             .background(palette.navbarDotRing, CircleShape)
                             .padding(2.dp)
-                            .background(FitColors.Red.r400, CircleShape),
+                            .background(LocalFitV3Palette.current.danger, CircleShape),
                     )
                 }
                 if (item.badgeCount > 0) {

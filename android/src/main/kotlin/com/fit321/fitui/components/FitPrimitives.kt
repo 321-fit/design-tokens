@@ -1,5 +1,7 @@
 package com.fit321.fitui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
@@ -121,9 +123,9 @@ fun FitIconBtn(
         // Header icons carry the same weight as the back chevron so the header reads as one
         // group — `.fit-icon-btn { color: var(--fit-text-primary) }`.
         FitIconBtnColor.Primary -> theme.textPrimary
-        FitIconBtnColor.Brand -> FitColors.brandPrimary
-        FitIconBtnColor.Error -> FitColors.error
-        FitIconBtnColor.Success -> FitColors.success
+        FitIconBtnColor.Brand -> FitInk.blue
+        FitIconBtnColor.Error -> FitInk.red
+        FitIconBtnColor.Success -> FitInk.teal
     }
     val skin = LocalFitSkin.current
     val bgColor = when {
@@ -133,9 +135,9 @@ fun FitIconBtn(
         background != null -> background
         style == FitIconBtnStyle.Ghost -> Color.Transparent
         tintedBg -> when (color) {
-            FitIconBtnColor.Error -> FitColors.error.copy(alpha = 0.10f)
-            FitIconBtnColor.Brand -> FitColors.brandPrimary.copy(alpha = 0.10f)
-            FitIconBtnColor.Success -> FitColors.success.copy(alpha = 0.12f)
+            FitIconBtnColor.Error -> FitInk.red.copy(alpha = 0.10f)
+            FitIconBtnColor.Brand -> FitInk.blue.copy(alpha = 0.10f)
+            FitIconBtnColor.Success -> FitInk.teal.copy(alpha = 0.12f)
             FitIconBtnColor.Primary -> theme.surfaceHigh
         }
         // Dark draws the translucent plate the prototype blurs over the photo behind it
@@ -333,7 +335,7 @@ private fun FitAvatarPlate(
     } else {
         FitColors.brandGradient
     }
-    val ink = textColor ?: if (kind == FitAvatarKind.Group) FitColors.brandSecondary else Color.White
+    val ink = textColor ?: if (kind == FitAvatarKind.Group) FitInk.teal else Color.White
     Box(
         modifier = modifier
             .size(diameter)
@@ -471,8 +473,8 @@ fun FitCheckbox(
             modifier = Modifier
                 .size(FitSize.checkboxSize)
                 .clip(RoundedCornerShape(6.dp))
-                .background(if (checked) FitColors.Teal.t600 else Color.Transparent)
-                .border(2.dp, if (checked) FitColors.Teal.t600 else theme.textTertiary, RoundedCornerShape(6.dp)),
+                .background(if (checked) FitInk.tealDeep else Color.Transparent)
+                .border(2.dp, if (checked) FitInk.tealDeep else theme.textTertiary, RoundedCornerShape(6.dp)),
             contentAlignment = Alignment.Center
         ) {
             if (checked) {
@@ -515,7 +517,7 @@ fun FitToggle(
             modifier = Modifier
                 .size(FitSize.toggleWidth, FitSize.toggleHeight)
                 .clip(CircleShape)
-                .background(if (isOn) FitColors.Teal.t500 else theme.surfaceHigher),
+                .background(if (isOn) FitInk.teal else theme.surfaceHigher),
             contentAlignment = Alignment.CenterStart
         ) {
             Spacer(
@@ -622,21 +624,23 @@ fun FitBadge(
     }
 }
 
+@Composable
+@ReadOnlyComposable
 private fun colorsFor(s: FitBadgeStyle, theme: FitColors.Theme): Pair<Color, Color> = when (s) {
-    FitBadgeStyle.Group    -> FitColors.Blue.b500 to FitColors.Blue.b500.copy(alpha = 0.15f)
+    FitBadgeStyle.Group    -> FitInk.blue to FitInk.blue.copy(alpha = 0.15f)
     FitBadgeStyle.Personal -> theme.textSecondary to theme.surfaceHigh
     FitBadgeStyle.Full,
-    FitBadgeStyle.Danger   -> FitColors.error to FitColors.error.copy(alpha = 0.12f)
+    FitBadgeStyle.Danger   -> FitInk.red to FitInk.red.copy(alpha = 0.12f)
     FitBadgeStyle.Joined,
-    FitBadgeStyle.Success  -> FitColors.Green.g500 to FitColors.Teal.t500.copy(alpha = 0.12f)
-    FitBadgeStyle.Pending  -> FitColors.Yellow.y400 to FitColors.Yellow.y400.copy(alpha = 0.12f)
+    FitBadgeStyle.Success  -> FitColors.Green.g500 to FitInk.teal.copy(alpha = 0.12f)
+    FitBadgeStyle.Pending  -> FitInk.yellow to FitInk.yellow.copy(alpha = 0.12f)
     FitBadgeStyle.Special,
-    FitBadgeStyle.Info     -> FitColors.Blue.b500 to FitColors.Blue.b500.copy(alpha = 0.12f)
-    FitBadgeStyle.Error    -> FitColors.error to FitColors.error.copy(alpha = 0.12f)
+    FitBadgeStyle.Info     -> FitInk.blue to FitInk.blue.copy(alpha = 0.12f)
+    FitBadgeStyle.Error    -> FitInk.red to FitInk.red.copy(alpha = 0.12f)
     FitBadgeStyle.Neutral  -> theme.textTertiary to theme.surfaceHigher
-    FitBadgeStyle.Crm      -> FitColors.Teal.t500 to FitColors.Teal.t500.copy(alpha = 0.15f)
-    FitBadgeStyle.Accent   -> FitColors.brandPrimary to FitColors.brandPrimary.copy(alpha = 0.12f)
-    FitBadgeStyle.Cash     -> FitColors.Teal.t500 to FitColors.Teal.t500.copy(alpha = 0.14f)
+    FitBadgeStyle.Crm      -> FitInk.teal to FitInk.teal.copy(alpha = 0.15f)
+    FitBadgeStyle.Accent   -> FitInk.blue to FitInk.blue.copy(alpha = 0.12f)
+    FitBadgeStyle.Cash     -> FitInk.teal to FitInk.teal.copy(alpha = 0.14f)
     FitBadgeStyle.Card     -> FitColors.externalStripePurple to FitColors.externalStripePurple.copy(alpha = 0.14f)
 }
 

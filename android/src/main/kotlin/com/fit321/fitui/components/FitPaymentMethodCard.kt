@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -45,8 +46,8 @@ fun FitPaymentMethodCard(
     val theme = LocalFitTheme.current
 
     val statusDot: Color? = when (status) {
-        FitPaymentMethodStatus.Connected -> FitColors.Teal.t500
-        FitPaymentMethodStatus.ActionRequired -> FitColors.Yellow.y400
+        FitPaymentMethodStatus.Connected -> FitInk.teal
+        FitPaymentMethodStatus.ActionRequired -> FitInk.yellow
         else -> null
     }
 

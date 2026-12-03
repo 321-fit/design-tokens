@@ -209,7 +209,7 @@ fun FitSelectCheck(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .size(FitV3Geometry.checkCircle)
-            .background(FitColors.Teal.t600, RoundedCornerShape(6.dp)),
+            .background(LocalFitV3Palette.current.let { if (it.look.isDark) FitColors.Teal.t600 else it.accent }, RoundedCornerShape(6.dp)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

@@ -133,14 +133,14 @@ fun FitNextSessionCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    CompositionLocalProvider(LocalContentColor provides FitColors.Blue.b500) {
+                    CompositionLocalProvider(LocalContentColor provides LocalFitV3Palette.current.accentBlue) {
                         if (placeIcon != null) {
                             Box(modifier = Modifier.size(16.dp), contentAlignment = Alignment.Center) { placeIcon() }
                         }
                         Text(
                             text = place,
                             style = FitV3Type.nextPlace,
-                            color = FitColors.Blue.b500,
+                            color = LocalFitV3Palette.current.accentBlue,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

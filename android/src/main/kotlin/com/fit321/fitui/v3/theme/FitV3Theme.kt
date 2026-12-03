@@ -9,7 +9,7 @@ import com.fit321.fitui.v3.tokens.FitV3Colors
 import com.fit321.fitui.v3.tokens.FitV3Look
 import com.fit321.fitui.v3.tokens.FitV3Palette
 
-val LocalFitV3Palette = compositionLocalOf { FitV3Colors.tinted }
+val LocalFitV3Palette = compositionLocalOf { FitV3Colors.graphite }
 
 /**
  * Whether the rework's look is actually in force. The palette alone cannot answer that — it
@@ -20,7 +20,8 @@ val LocalFitV3Active = compositionLocalOf { false }
 
 @Composable
 fun FitV3Theme(
-    look: FitV3Look = FitV3Look.Tinted,
+    /** The look already in force around it, unless a screen pins its own. */
+    look: FitV3Look = LocalFitV3Palette.current.look,
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(

@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -129,7 +130,7 @@ fun FitSelectRow(
                     modifier = Modifier
                         .size(FitSize.selectRowCheck)
                         .clip(RoundedCornerShape(6.dp))
-                        .background(FitColors.Teal.t600),
+                        .background(FitInk.tealDeep),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -209,7 +210,7 @@ fun FitSettingsCard(
     leading: @Composable (tint: Color, size: Dp) -> Unit
 ) {
     val theme = LocalFitTheme.current
-    val titleColor = if (destructive) FitColors.error else theme.textPrimary
+    val titleColor = if (destructive) FitInk.red else theme.textPrimary
     val effectiveSubtitle = when (context) {
         FitSettingsCardContext.Location, FitSettingsCardContext.Space -> addressOrSubtitle
             ?: subtitle
@@ -355,13 +356,13 @@ fun FitParticipant(
 
     val nameColor: Color = when {
         isPaid -> theme.textSecondary
-        state == FitParticipantState.Destructive -> FitColors.error
+        state == FitParticipantState.Destructive -> FitInk.red
         state == FitParticipantState.Disabled -> theme.textTertiary
         else -> theme.textPrimary
     }
     val subtitleColor: Color = when {
-        isYou -> FitColors.brandPrimary
-        state == FitParticipantState.Destructive -> FitColors.error.copy(alpha = 0.85f)
+        isYou -> FitInk.blue
+        state == FitParticipantState.Destructive -> FitInk.red.copy(alpha = 0.85f)
         else -> theme.textSecondary
     }
     val rowBg: Color = when {
@@ -456,14 +457,14 @@ fun FitParticipant(
                     modifier = Modifier
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(FitColors.error.copy(alpha = 0.1f))
+                        .background(FitInk.red.copy(alpha = 0.1f))
                         .clickable(onClick = onRemove),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_fit_close),
                         contentDescription = null,
-                        tint = FitColors.error,
+                        tint = FitInk.red,
                         modifier = Modifier.size(12.dp)
                     )
                 }

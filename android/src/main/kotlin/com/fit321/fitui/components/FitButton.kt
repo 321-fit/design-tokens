@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -78,7 +79,7 @@ fun FitButton(
         FitButtonStyle.Secondary -> theme.textPrimary
         FitButtonStyle.Destructive,
         FitButtonStyle.DestructiveLow,
-        FitButtonStyle.DestructiveMinimal -> FitColors.error
+        FitButtonStyle.DestructiveMinimal -> FitInk.red
         FitButtonStyle.DestructiveHigh -> Color.White
         FitButtonStyle.Disabled -> theme.textTertiary
     }
@@ -89,9 +90,9 @@ fun FitButton(
         FitButtonStyle.Secondary ->
             Modifier.background(brush = SolidColor(theme.surfaceHigh), shape = CircleShape)
         FitButtonStyle.Destructive ->
-            Modifier.background(brush = SolidColor(FitColors.error.copy(alpha = 0.15f)), shape = CircleShape)
+            Modifier.background(brush = SolidColor(FitInk.red.copy(alpha = 0.15f)), shape = CircleShape)
         FitButtonStyle.DestructiveHigh ->
-            Modifier.background(brush = SolidColor(FitColors.error), shape = CircleShape)
+            Modifier.background(brush = SolidColor(FitInk.red), shape = CircleShape)
         FitButtonStyle.DestructiveLow,
         FitButtonStyle.DestructiveMinimal -> Modifier
         // Inactive is the outline grammar, not a filled plate. It used to take `surfaceLow`,
@@ -102,7 +103,7 @@ fun FitButton(
 
     val borderModifier: Modifier = when (effectiveStyle) {
         FitButtonStyle.Secondary -> Modifier.border(1.dp, theme.divider, CircleShape)
-        FitButtonStyle.DestructiveLow -> Modifier.border(1.dp, FitColors.error, CircleShape)
+        FitButtonStyle.DestructiveLow -> Modifier.border(1.dp, FitInk.red, CircleShape)
         FitButtonStyle.Disabled -> Modifier.border(1.dp, theme.divider, CircleShape)
         else -> Modifier
     }

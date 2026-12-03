@@ -3,9 +3,8 @@ package com.fit321.fitui.tokens
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
+import com.fit321.fitui.v3.components.fitV3Lift
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.dp
 import com.fit321.fitui.theme.LocalFitTheme
 import com.fit321.fitui.theme.fitIsLight
 
@@ -18,17 +17,12 @@ import com.fit321.fitui.theme.fitIsLight
 object FitElevation {
 
     /**
-     * `elevation.2` — the card edge. Light = a 3dp drop shadow using the platform's default shadow
-     * colours. The explicit low-alpha (8-10%) two-layer version that mirrors the CSS box-shadow
-     * rendered nearly invisible in Compose, so the Kotlin side uses default colours to actually
-     * lift the card off the #F2F2F7 canvas. Dark = none — the edge comes from the surface step.
+     * `elevation.2` — the card edge. Light = the v3 lift, drawn only outside the shape: the light
+     * theme's cards are 80% glass (#264), and a Compose `shadow()` under them read as a grey slab
+     * inside every card. Dark = none — the edge comes from the surface step.
      */
     fun Modifier.fitCardElevation(isLight: Boolean, shape: Shape): Modifier =
-        if (isLight) {
-            this.shadow(elevation = 3.dp, shape = shape, clip = false)
-        } else {
-            this
-        }
+        if (isLight) this.fitV3Lift(shape) else this
 }
 
 /**

@@ -4,33 +4,37 @@
     "canvas": {
       "tinted": {
         "value": "linear-gradient(180deg, #0a5f68 0%, #084653 22%, #062e3b 48%, #05202a 72%, #04161d 100%)",
-        "comment": "The tinted canvas IS the screen, top to bottom \u2014 not a wash behind a header. Nothing below it carries its own colour."
+        "comment": "Signature (#264, the opt-in teal look). The tinted canvas IS the screen, top to bottom — not a wash behind a header. Nothing below it carries its own colour."
       },
       "tinted-glow": {
         "value": "radial-gradient(120% 48% at 50% -8%, rgba(0,190,215,0.60), rgba(5,224,166,0.10) 55%, transparent 78%)",
         "comment": "Painted over the base gradient. Centre sits above the top edge, so the brightest point is off-screen and the screen opens on the fall-off."
       },
       "light": {
-        "value": "{color.screen.light}",
-        "comment": "The athlete keeps the existing light canvas \u2014 the rework changes the shapes, not the background."
+        "value": "linear-gradient(180deg, #f2f2f7 0%, #e9eaef 35%, #dfe1e7 70%, #d2d6dd 100%)",
+        "comment": "Light (#264, .k-gl.k-gl-glass): iOS grouped background at the top, a little darker towards the bottom. No glow."
       },
-      "light-glow": {
-        "value": "radial-gradient(120% 80% at 50% 0%, rgba(0,167,208,0.22), rgba(5,224,166,0.07) 45%, transparent 72%)",
-        "comment": "The same brand breath at roughly half the strength: on #F2F2F7 the dark alphas read as a stain."
+      "graphite": {
+        "value": "linear-gradient(180deg, #2c323b 0%, #22272e 22%, #191d22 48%, #121519 72%, #0d0f12 100%)",
+        "comment": "Graphite (#264): the Signature recipe on a neutral canvas — the default when the phone is in dark mode."
+      },
+      "graphite-glow": {
+        "value": "radial-gradient(120% 48% at 50% -8%, rgba(160,175,200,0.40), rgba(120,135,160,0.08) 55%, transparent 78%)",
+        "comment": "Same geometry as the Signature glow."
       }
     },
     "surface": {
       "tinted": {
         "value": "rgba(0,0,0,0.28)",
-        "comment": "Panel, card, chip, input, segmented, stepper, select row. A flat darkening of the canvas \u2014 no blur, no opaque fill."
+        "comment": "Panel, card, chip, input, segmented, stepper, select row. A flat darkening of the canvas — no blur, no opaque fill."
       },
       "tinted-hairline": {
         "value": "rgba(255,255,255,0.06)",
         "comment": "Inset 1px edge. On tinted the edge comes from the hairline; on light it comes from the shadow."
       },
       "light": {
-        "value": "{color.gray.white}",
-        "comment": "Same shapes, white body."
+        "value": "rgba(255,255,255,0.80)",
+        "comment": "Glass card: white 80% + a 1px top highlight rgba(255,255,255,0.9) + lift 0 1px 2px rgba(18,22,26,0.06), 0 8px 24px rgba(18,22,26,0.07). No border."
       },
       "light-shadow": {
         "value": "{elevation.2.light}",
@@ -47,18 +51,18 @@
       },
       "face-tinted": {
         "value": "#2b5f6a",
-        "comment": "A face in a STACK is opaque \u2014 translucent faces show each other through. One fill per canvas hue; teal is the shipped one."
+        "comment": "A face in a STACK is opaque — translucent faces show each other through. One fill per canvas hue; teal is the shipped one."
       },
       "face-light": {
         "value": "{color.gray.200}"
       },
       "on-canvas-tinted": {
         "value": "rgba(255,255,255,0.13)",
-        "comment": "Raised directly on the canvas (the identity avatar, a header circle) rather than on a surface \u2014 the canvas is darker than a panel, so the plate is a touch lighter."
+        "comment": "Raised directly on the canvas (the identity avatar, a header circle) rather than on a surface — the canvas is darker than a panel, so the plate is a touch lighter."
       },
       "on-canvas-light": {
         "value": "rgba(255,255,255,0.75)",
-        "comment": "On #F2F2F7 a raised plate goes lighter than the canvas, not darker \u2014 gray.100 would read as a hole."
+        "comment": "On #F2F2F7 a raised plate goes lighter than the canvas, not darker — gray.100 would read as a hole."
       }
     },
     "text": {
@@ -121,7 +125,7 @@
       }
     },
     "control": {
-      "comment": "A control ON a field surface \u2014 the stepper's round buttons. One step away from the field rather than the plate step, which on white is too faint to find.",
+      "comment": "A control ON a field surface — the stepper's round buttons. One step away from the field rather than the plate step, which on white is too faint to find.",
       "tinted": {
         "value": "rgba(255,255,255,0.10)"
       },
@@ -148,7 +152,7 @@
       },
       "tinted-highlight": {
         "value": "rgba(255,255,255,0.95)",
-        "comment": "Inset hairline on the top edge \u2014 paper, not plastic."
+        "comment": "Inset hairline on the top edge — paper, not plastic."
       },
       "tinted-shadow": {
         "value": "rgba(0,0,0,0.45)"
@@ -178,7 +182,7 @@
     "material": {
       "tinted": {
         "value": "#05181F",
-        "comment": "Sheets, menus, snackbars. The blur below is the intent \u2014 but Compose blurs a composable's own content, never what sits behind it, so Android paints the material opaque: at 80% with nothing blurred the sheet reads as see-through rather than as a layer, and even 96% ghosts the text underneath. Platforms that can blur the backdrop take the translucent value with tinted-blur."
+        "comment": "Sheets, menus, snackbars. The blur below is the intent — but Compose blurs a composable's own content, never what sits behind it, so Android paints the material opaque: at 80% with nothing blurred the sheet reads as see-through rather than as a layer, and even 96% ghosts the text underneath. Platforms that can blur the backdrop take the translucent value with tinted-blur."
       },
       "tinted-blur": {
         "value": 28
@@ -197,7 +201,7 @@
       }
     },
     "snackbar": {
-      "comment": "The snackbar is dark in BOTH looks \u2014 it floats over content rather than replacing a surface, so it does not follow the canvas. On light it is the same near-black the canon snackbar has always been; on tinted it is the bar colour with a blur behind it.",
+      "comment": "The snackbar is dark in BOTH looks — it floats over content rather than replacing a surface, so it does not follow the canvas. On light it is the same near-black the canon snackbar has always been; on tinted it is the bar colour with a blur behind it.",
       "tinted": {
         "value": "rgba(4,22,29,0.88)"
       },
@@ -241,7 +245,7 @@
       }
     },
     "accent-badge": {
-      "comment": "The canon `.fit-badge-accent` \u2014 a value that is good news next to a number (the week's trend).",
+      "comment": "The canon `.fit-badge-accent` — a value that is good news next to a number (the week's trend).",
       "fill": {
         "value": "rgba(5,224,166,0.15)"
       },
@@ -255,7 +259,7 @@
     "ring": {
       "from": {
         "value": "#00a7d0",
-        "comment": "The day ring's own gradient (`#cdgrad`) \u2014 it starts a step off the brand blue."
+        "comment": "The day ring's own gradient (`#cdgrad`) — it starts a step off the brand blue."
       },
       "to": {
         "value": "{color.teal.500}"
@@ -264,7 +268,7 @@
     "bar": {
       "tinted": {
         "value": "rgba(4,22,29,0.88)",
-        "comment": "Bars over scrolling content (header, footer) \u2014 translucent, so the canvas keeps running underneath."
+        "comment": "Bars over scrolling content (header, footer) — translucent, so the canvas keeps running underneath."
       },
       "light": {
         "value": "{color.screen.light}"
@@ -317,7 +321,7 @@
       },
       "dashed-tinted": {
         "value": "rgba(255,255,255,0.22)",
-        "comment": "The add row's border. Stronger than the divider on purpose \u2014 it is the only affordance on an otherwise empty panel."
+        "comment": "The add row's border. Stronger than the divider on purpose — it is the only affordance on an otherwise empty panel."
       },
       "dashed-light": {
         "value": "{color.gray.300}"
@@ -331,14 +335,14 @@
       },
       "action-primary-label-tinted": {
         "value": "#ffffff",
-        "comment": "The label under the filled circle. On the tinted canvas the fill is white, so the word cannot be \u2014 it goes plain white; on light the fill is the brand gradient and the word carries the brand colour."
+        "comment": "The label under the filled circle. On the tinted canvas the fill is white, so the word cannot be — it goes plain white; on light the fill is the brand gradient and the word carries the brand colour."
       },
       "action-primary-label-light": {
         "value": "{color.brand.primary}"
       },
       "strip-tinted": {
         "value": "rgba(0,0,0,0.18)",
-        "comment": "The session card's location strip \u2014 a deeper inset of the same surface, not a second card."
+        "comment": "The session card's location strip — a deeper inset of the same surface, not a second card."
       },
       "strip-light": {
         "value": "rgba(60,60,67,0.05)"
@@ -351,7 +355,7 @@
       },
       "pick-tick": {
         "value": "#06251f",
-        "comment": "The tick inside a filled check circle \u2014 dark on teal in both looks."
+        "comment": "The tick inside a filled check circle — dark on teal in both looks."
       }
     },
     "geometry": {
@@ -532,7 +536,7 @@
       }
     },
     "sheet": {
-      "comment": "The settle drawer. Its body is the material already used for overlays \u2014 the tinted look never gets the prototype's opaque gray-900 panel.",
+      "comment": "The settle drawer. Its body is the material already used for overlays — the tinted look never gets the prototype's opaque gray-900 panel.",
       "handle-tinted": {
         "value": "rgba(255,255,255,0.22)"
       },
@@ -556,6 +560,27 @@
       },
       "play-ink": {
         "value": "#12161A"
+      }
+    },
+    "accent-light": {
+      "comment": "Light moves every accent one step darker so text clears 4.5:1 (#264). Compose: FitV3Palette.accent / accentBlue / danger / warningInk / successInk.",
+      "teal-700": {
+        "value": "#067A62"
+      },
+      "red-600": {
+        "value": "#C4302F"
+      },
+      "blue": {
+        "value": "{color.blue.700}"
+      },
+      "warning": {
+        "value": "{color.yellow.800}"
+      },
+      "warning-edge": {
+        "value": "#B8740F"
+      },
+      "success": {
+        "value": "{color.green.800}"
       }
     }
   }

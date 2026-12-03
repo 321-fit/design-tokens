@@ -5,7 +5,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import com.fit321.fitui.tokens.FitColors
 
-enum class FitV3Look { Tinted, Light }
+/**
+ * The app's three themes (issue #264). The look is the person's choice, not the role's:
+ * [Graphite] and [Light] follow the phone, [Signature] — the teal canvas — is opt-in.
+ */
+enum class FitV3Look {
+    Graphite,
+    Light,
+    Signature,
+    ;
+
+    val isDark: Boolean get() = this != Light
+}
 
 data class FitV3CanvasSpec(
     val baseStops: List<Pair<Float, Color>>,
@@ -113,12 +124,32 @@ data class FitV3Palette(
     /** `.ms-tag.fam` — the Family tag on a family member's chat: pink on the rework, deeper on light. */
     val familyTagFill: Color = Color(0x33F06A8A),
     val familyTagInk: Color = Color(0xFFFF9DB3),
+    /**
+     * The accents as ink. Light moves each one step darker so text clears 4.5:1 on white and on
+     * the light canvas (teal-700, blue-700, red-600, yellow-800, green-800); the dark looks keep
+     * the bright ones. Read these, never `FitColors.Teal.t500` and friends, for anything that
+     * carries the accent on a v3 surface.
+     */
+    val accent: Color = FitColors.Teal.t500,
+    val accentBlue: Color = FitColors.Blue.b500,
+    val danger: Color = FitColors.Red.r400,
+    val warningInk: Color = FitColors.Yellow.y400,
+    val successInk: Color = FitColors.Green.g500,
+    /** A tick or count drawn on a solid accent fill: dark on the bright teal, white on teal-700. */
+    val onAccent: Color = FitColors.Gray.g900,
+    /** `inset 0 1px 0 rgba(255,255,255,0.9)` — light's glass cards catch light on their top edge. */
+    val surfaceHighlight: Color = Color.Transparent,
+    /** `.ms-n.calm` — a count that is not asking for anything. */
+    val calmCountFill: Color = Color(0x1FFFFFFF),
+    /** `.fit-navbar-item.active` — the selection wash on the dark looks, a neutral 6% on light. */
+    val navbarActiveFill: Brush = FitColors.selectionGradient,
 )
 
 object FitV3Colors {
 
-    val tinted = FitV3Palette(
-        look = FitV3Look.Tinted,
+    /** Today's teal canvas, unchanged — opt-in since #264; "tinted" stopped meaning "coach". */
+    val signature = FitV3Palette(
+        look = FitV3Look.Signature,
         canvas = FitV3CanvasSpec(
             baseStops = listOf(
                 0.00f to Color(0xFF0A5F68),
@@ -224,112 +255,155 @@ object FitV3Colors {
         fabItemEdge = Color(0x14FFFFFF),
     )
 
+    /**
+     * `.k-canvas-graphite` — the Signature recipe on a neutral graphite canvas. Only the canvas
+     * and the opaque fills that were cut from the teal canvas change; every alpha stays.
+     */
+    val graphite = signature.copy(
+        look = FitV3Look.Graphite,
+        canvas = FitV3CanvasSpec(
+            baseStops = listOf(
+                0.00f to Color(0xFF2C323B),
+                0.22f to Color(0xFF22272E),
+                0.48f to Color(0xFF191D22),
+                0.72f to Color(0xFF121519),
+                1.00f to Color(0xFF0D0F12),
+            ),
+            glowStops = listOf(
+                0.00f to Color(0x66A0AFC8),
+                0.55f to Color(0x147887A0),
+                1.00f to Color.Transparent,
+            ),
+            glowCenterX = 0.5f,
+            glowCenterY = -0.08f,
+            glowRadius = 1.2f,
+        ),
+        stackedFace = Color(0xFF454A52),
+        stackedFaceRing = Color(0xF2191D22),
+        material = Color(0xFF1B1F25),
+        snackbar = Color(0xE00D0F12),
+        materialScrim = Color(0x73050607),
+        bar = Color(0xE00D0F12),
+        unreadInk = Color(0xFF12161A),
+        navbarFill = Color(0xFF0D0F12),
+        fabItemFill = Color(0xDB1B1F25),
+    )
+
+    /**
+     * `.k-gl.k-gl-glass` — depth by lifting: 80% white cards with a top highlight and a soft
+     * two-layer shadow on a cool canvas that falls from #F2F2F7, a graphite CTA, and every
+     * accent one step darker. Android has no backdrop blur, so what floats over content
+     * (navbar, sheets, FAB items) is near-opaque instead of 82–92% glass.
+     */
     val light = FitV3Palette(
         look = FitV3Look.Light,
         canvas = FitV3CanvasSpec(
             baseStops = listOf(
-                0f to Color(0xFFF2F2F7),
-                1f to Color(0xFFF2F2F7),
+                0.00f to Color(0xFFF2F2F7),
+                0.35f to Color(0xFFE9EAEF),
+                0.70f to Color(0xFFDFE1E7),
+                1.00f to Color(0xFFD2D6DD),
             ),
-            glowStops = listOf(
-                0.00f to Color(0x3800A7D0),
-                0.45f to Color(0x1205E0A6),
-                1.00f to Color.Transparent,
-            ),
+            glowStops = listOf(0f to Color.Transparent, 1f to Color.Transparent),
             glowCenterX = 0.5f,
             glowCenterY = 0f,
             glowRadius = 1.2f,
         ),
         chrome = Color(0xFFF2F2F7),
-        headerCircleFill = Color(0xB3FFFFFF),
-        headerCircleBorder = FitColors.Gray.g200,
+        headerCircleFill = Color(0xCCFFFFFF),
+        headerCircleBorder = Color.Transparent,
         ringStops = listOf(0f to Color(0xFF00A7D0), 1f to Color(0xFF05E0A6)),
-        surface = FitColors.Gray.white,
+        surface = Color(0xCCFFFFFF),
         surfaceHairline = Color.Transparent,
         surfaceLifted = true,
         familyTagFill = Color(0x24F06A8A),
         familyTagInk = Color(0xFFC0335A),
-        raised = FitColors.Gray.g100,
-        raisedOnCanvas = Color(0xBFFFFFFF),
-        quietLift = Color(0x123C3C43),
-        stackedFace = FitColors.Gray.g200,
-        stackedFaceRing = FitColors.Gray.white,
-        textPrimary = FitColors.Gray.g900,
-        textSecondary = FitColors.Gray.g600,
-        textTertiary = FitColors.Gray.g500,
-        divider = FitColors.Gray.g200,
+        raised = Color(0x1212161A),
+        raisedOnCanvas = Color(0xCCFFFFFF),
+        quietLift = Color(0x0A12161A),
+        stackedFace = Color(0xFFE4E7EC),
+        stackedFaceRing = Color(0xFFF7F8FA),
+        textPrimary = Color(0xFF12161A),
+        textSecondary = FitColors.Gray.g700,
+        textTertiary = FitColors.Gray.g600,
+        divider = Color(0x1412161A),
         ctaStops = listOf(
-            0f to FitColors.Blue.b500,
-            1f to FitColors.Teal.t500,
+            0.00f to Color(0xFF3A414B),
+            0.55f to Color(0xFF232830),
+            1.00f to Color(0xFF171B20),
         ),
         ctaLabel = FitColors.Gray.white,
-        ctaHighlight = Color.Transparent,
-        ctaShadow = Color(0x1F000000),
+        ctaHighlight = Color(0x2EFFFFFF),
+        ctaShadow = Color(0x3812161A),
         secondaryFill = FitColors.Gray.white,
-        secondaryBorder = FitColors.Gray.g200,
-        material = Color(0xFFF2F2F7),
+        secondaryBorder = Color(0x1A12161A),
+        material = Color(0xFFFAFBFC),
         materialEdge = Color.Transparent,
         snackbar = FitColors.Gray.black,
         snackbarEdge = Color(0x0FFFFFFF),
-        materialScrim = Color(0x59000000),
+        materialScrim = Color(0x4712161A),
         bar = Color(0xFFF2F2F7),
-        pressed = Color(0x0D3C3C43),
-        disabled = FitColors.Gray.g200,
-        selectedFill = Brush.horizontalGradient(
-            listOf(
-                FitColors.Blue.b600.copy(alpha = 0.10f),
-                FitColors.Teal.t500.copy(alpha = 0.10f),
-            ),
-        ),
-        selectedBorder = FitColors.Teal.t600,
+        pressed = Color(0x0A12161A),
+        disabled = Color(0x0F12161A),
+        selectedFill = SolidColor(FitColors.Teal.t700.copy(alpha = 0.10f)),
+        selectedBorder = FitColors.Teal.t700,
         segmentedSelected = FitColors.selectionGradient,
         onBrandInk = FitColors.Blue.b700,
-        control = FitColors.Gray.g200,
+        control = Color(0x1412161A),
         avatarRing = Color.Transparent,
-        textError = FitColors.Red.r700,
-        perimeterPlanned = FitColors.Teal.t500,
-        perimeterAttention = FitColors.Yellow.y600,
+        textError = FitColors.Red.r600,
+        perimeterPlanned = FitColors.Teal.t700,
+        perimeterAttention = Color(0xFFB8740F),
         attentionTint = FitColors.Yellow.y600.copy(alpha = 0.14f),
         badgeReviewInk = FitColors.Gray.g900,
-        dashed = FitColors.Gray.g300,
-        accentBadgeFill = FitColors.Teal.t500.copy(alpha = 0.15f),
-        accentBadgeInk = FitColors.Teal.t600,
-        unreadFill = FitColors.Teal.t500,
-        unreadInk = Color(0xFF06251F),
-        bubbleMine = FitColors.Teal.t500.copy(alpha = 0.16f),
-        destructiveTint = FitColors.Red.r400.copy(alpha = 0.12f),
-        destructiveEdge = FitColors.Red.r400.copy(alpha = 0.30f),
-        circleOutline = FitColors.Gray.g500,
-        actionPrimaryLabel = FitColors.brandPrimary,
-        strip = Color(0x0D3C3C43),
+        dashed = Color(0x3312161A),
+        accentBadgeFill = FitColors.Teal.t600.copy(alpha = 0.14f),
+        accentBadgeInk = FitColors.Teal.t700,
+        unreadFill = FitColors.Teal.t600.copy(alpha = 0.16f),
+        unreadInk = FitColors.Teal.t700,
+        bubbleMine = FitColors.Teal.t600.copy(alpha = 0.14f),
+        destructiveTint = FitColors.Red.r600.copy(alpha = 0.10f),
+        destructiveEdge = FitColors.Red.r600.copy(alpha = 0.30f),
+        circleOutline = Color(0x4D12161A),
+        actionPrimaryLabel = FitColors.Blue.b700,
+        strip = Color(0x0A12161A),
         pickRing = FitColors.Gray.g400,
-        txnIncomeFill = FitColors.Teal.t500.copy(alpha = 0.12f),
-        txnIncomeInk = FitColors.Teal.t600,
-        txnNeutralFill = Color(0x24757E87),
+        txnIncomeFill = FitColors.Teal.t600.copy(alpha = 0.12f),
+        txnIncomeInk = FitColors.Teal.t700,
+        txnNeutralFill = Color(0x1212161A),
         txnInfoFill = FitColors.Blue.b500.copy(alpha = 0.12f),
         txnInfoInk = FitColors.Blue.b700,
-        txnDangerFill = FitColors.Red.r400.copy(alpha = 0.12f),
-        sheetHandle = FitColors.Gray.g200,
+        txnDangerFill = FitColors.Red.r600.copy(alpha = 0.10f),
+        sheetHandle = Color(0x2612161A),
         clipPoster = FitColors.Gray.white,
-        setupStripFill = FitColors.Teal.t500.copy(alpha = 0.10f),
-        setupStripEdge = FitColors.Teal.t500.copy(alpha = 0.35f),
-        focusRing = FitColors.Teal.t500.copy(alpha = 0.30f),
+        setupStripFill = FitColors.Teal.t600.copy(alpha = 0.10f),
+        setupStripEdge = FitColors.Teal.t700.copy(alpha = 0.35f),
+        focusRing = FitColors.Teal.t700.copy(alpha = 0.30f),
         showcaseGlow = FitColors.Teal.t500.copy(alpha = 0.14f),
-        disabledCtaFill = FitColors.Gray.g200,
-        disabledCtaInk = FitColors.Gray.g400,
-        plateInk = FitColors.Gray.g600,
-        draftSlotEdge = FitColors.Gray.g300,
-        profileCardFill = FitColors.Gray.white,
+        disabledCtaFill = Color(0x1412161A),
+        disabledCtaInk = FitColors.Gray.g500,
+        plateInk = Color(0xFF2C323B),
+        draftSlotEdge = Color(0x3312161A),
+        profileCardFill = Color(0xCCFFFFFF),
         profileCardEdge = Color.Transparent,
-        navbarFill = FitColors.Gray.white,
-        navbarEdge = Color.Transparent,
-        navbarShadow = Color(0x26000000),
-        navbarIcon = FitColors.Gray.g400,
-        navbarIconActive = FitColors.Gray.g900,
+        navbarFill = Color(0xF5FFFFFF),
+        navbarEdge = Color(0x0F12161A),
+        navbarShadow = Color(0x1A12161A),
+        navbarIcon = Color(0xFF757E87),
+        navbarIconActive = Color(0xFF12161A),
         navbarDotRing = FitColors.Gray.white,
-        fabScrim = Color(0x59141E28),
-        fabItemFill = FitColors.Gray.white,
+        fabScrim = Color(0x4712161A),
+        fabItemFill = Color(0xF5FFFFFF),
         fabItemEdge = Color.Transparent,
+        accent = FitColors.Teal.t700,
+        accentBlue = FitColors.Blue.b700,
+        danger = FitColors.Red.r600,
+        warningInk = FitColors.Yellow.y800,
+        successInk = FitColors.Green.g800,
+        onAccent = FitColors.Gray.white,
+        surfaceHighlight = Color(0xE6FFFFFF),
+        calmCountFill = Color(0x1212161A),
+        navbarActiveFill = SolidColor(Color(0x0F12161A)),
     )
 
     val pickTick = Color(0xFF06251F)
@@ -343,7 +417,8 @@ object FitV3Colors {
     val clipPlayInk = Color(0xFF12161A)
 
     fun of(look: FitV3Look): FitV3Palette = when (look) {
-        FitV3Look.Tinted -> tinted
+        FitV3Look.Graphite -> graphite
         FitV3Look.Light -> light
+        FitV3Look.Signature -> signature
     }
 }

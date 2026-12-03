@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -155,7 +156,7 @@ internal fun FitNavbarBadge(count: Int, modifier: Modifier = Modifier) {
             .defaultMinSize(minWidth = 16.dp)
             .height(16.dp)
             .clip(RoundedCornerShape(percent = 50))
-            .background(FitColors.Red.r400)
+            .background(FitInk.red)
             .padding(horizontal = 4.dp),
         contentAlignment = Alignment.Center
     ) {

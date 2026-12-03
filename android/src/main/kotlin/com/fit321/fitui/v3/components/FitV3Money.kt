@@ -185,7 +185,7 @@ fun FitMoneyHero(
                     onValueChange = onAmountChange,
                     singleLine = true,
                     textStyle = FitV3Type.moneyHero.copy(color = palette.textPrimary),
-                    cursorBrush = SolidColor(FitColors.Teal.t600),
+                    cursorBrush = SolidColor(LocalFitV3Palette.current.accent),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier
                         .width(IntrinsicSize.Min)

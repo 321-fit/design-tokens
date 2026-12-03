@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -59,7 +60,7 @@ fun FitTipCard(
                 .align(Alignment.CenterStart)
                 .fillMaxHeight()
                 .width(3.dp)
-                .background(FitColors.Teal.t500),
+                .background(FitInk.teal),
         )
         Row(
             modifier = Modifier
@@ -75,7 +76,7 @@ fun FitTipCard(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = FitColors.Yellow.y400,
+                tint = FitInk.yellow,
                 modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(FitSpacing.sp3))
@@ -95,7 +96,7 @@ fun FitTipCard(
                 Text(
                     text = "$cta ›",
                     style = FitFont.footnote.copy(fontWeight = FontWeight.Medium),
-                    color = FitColors.Blue.b500,
+                    color = FitInk.blue,
                     modifier = Modifier.clickable { onTap() },
                 )
             }
