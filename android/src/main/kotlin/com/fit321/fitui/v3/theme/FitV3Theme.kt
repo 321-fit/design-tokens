@@ -20,7 +20,8 @@ val LocalFitV3Active = compositionLocalOf { false }
 
 @Composable
 fun FitV3Theme(
-    look: FitV3Look = FitV3Look.Graphite,
+    /** The look already in force around it, unless a screen pins its own. */
+    look: FitV3Look = LocalFitV3Palette.current.look,
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(

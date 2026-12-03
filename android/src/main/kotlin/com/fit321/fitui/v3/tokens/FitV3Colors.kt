@@ -347,7 +347,7 @@ object FitV3Colors {
         disabled = Color(0x0F12161A),
         selectedFill = SolidColor(FitColors.Teal.t700.copy(alpha = 0.10f)),
         selectedBorder = FitColors.Teal.t700,
-        segmentedSelected = SolidColor(FitColors.Gray.white),
+        segmentedSelected = FitColors.selectionGradient,
         onBrandInk = FitColors.Blue.b700,
         control = Color(0x1412161A),
         avatarRing = Color.Transparent,

@@ -79,7 +79,13 @@ fun RowScope.FitActionCircle(
 ) {
     val palette = LocalFitV3Palette.current
     val fill: Brush? = when (style) {
-        FitActionCircleStyle.Primary -> Brush.verticalGradient(colorStops = palette.ctaStops.toTypedArray())
+        // `.fit-action-circle--primary` — the white CTA on the dark looks; light keeps the brand
+        // gradient (only buttons and the FAB turn graphite there).
+        FitActionCircleStyle.Primary -> if (palette.look.isDark) {
+            Brush.verticalGradient(colorStops = palette.ctaStops.toTypedArray())
+        } else {
+            FitColors.brandGradient
+        }
         FitActionCircleStyle.Danger -> SolidColor(palette.textError)
         else -> null
     }
@@ -89,7 +95,7 @@ fun RowScope.FitActionCircle(
         else -> null
     }
     val ink = when (style) {
-        FitActionCircleStyle.Primary -> palette.ctaLabel
+        FitActionCircleStyle.Primary -> if (palette.look.isDark) palette.ctaLabel else FitColors.Gray.white
         FitActionCircleStyle.Danger -> FitColors.Gray.white
         FitActionCircleStyle.Ask -> palette.accent
         FitActionCircleStyle.Outline -> palette.textPrimary
