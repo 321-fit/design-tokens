@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -101,7 +102,7 @@ fun FitInput(
                 .background(theme.surfaceLow)
                 .then(
                     if (isError)
-                        Modifier.border(1.dp, FitColors.error, RoundedCornerShape(FitRadius.input))
+                        Modifier.border(1.dp, FitInk.red, RoundedCornerShape(FitRadius.input))
                     else Modifier
                 )
                 .padding(horizontal = 12.dp),
@@ -133,7 +134,7 @@ fun FitInput(
                         }
                     ),
                 textStyle = FitFont.body1.copy(color = theme.textPrimary),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(FitColors.brandPrimary),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(FitInk.blue),
                 visualTransformation = if (showSecure) PasswordVisualTransformation() else VisualTransformation.None,
                 keyboardOptions = KeyboardOptions(keyboardType = kbType),
                 decorationBox = { inner ->
@@ -164,7 +165,7 @@ fun FitInput(
             )
         }
         if (isError && errorText != null) {
-            Text(errorText, style = FitFont.caption, color = FitColors.error)
+            Text(errorText, style = FitFont.caption, color = FitInk.red)
         }
     }
 }
@@ -213,7 +214,7 @@ fun FitRating(
     starSize: Dp,
     spacing: Dp = 10.dp,
     readOnly: Boolean = false,
-    tint: Color = FitColors.Yellow.y400,
+    tint: Color = FitInk.yellow,
     modifier: Modifier = Modifier
 ) {
     Row(

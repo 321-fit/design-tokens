@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -100,10 +101,10 @@ fun FitAvailabilityDay(
                     ) {
                         Icon(
                             Icons.Default.Add, null,
-                            tint = FitColors.brandPrimary,
+                            tint = FitInk.blue,
                             modifier = Modifier.size(14.dp)
                         )
-                        Text("Add interval", style = FitFont.body2, color = FitColors.brandPrimary)
+                        Text("Add interval", style = FitFont.body2, color = FitInk.blue)
                     }
                 }
             }
@@ -113,7 +114,7 @@ fun FitAvailabilityDay(
             Text(
                 validationError,
                 style = FitFont.footnote,
-                color = FitColors.Red.r400,
+                color = FitInk.red,
                 modifier = Modifier.padding(start = leftIndent)
             )
         }
@@ -143,13 +144,13 @@ private fun IntervalRow(
                 modifier = Modifier
                     .size(28.dp)
                     .clip(CircleShape)
-                    .background(FitColors.error.copy(alpha = 0.10f))
+                    .background(FitInk.red.copy(alpha = 0.10f))
                     .clickable { onRemove(index) },
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     ImageVector.vectorResource(R.drawable.ic_fit_close), null,
-                    tint = FitColors.error,
+                    tint = FitInk.red,
                     modifier = Modifier.size(12.dp)
                 )
             }

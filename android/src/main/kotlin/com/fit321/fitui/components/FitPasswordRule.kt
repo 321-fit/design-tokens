@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -43,7 +44,7 @@ fun FitPasswordRule(
                 Icon(
                     imageVector = if (rule.isMet) ImageVector.vectorResource(R.drawable.ic_fit_check) else Icons.Default.Circle,
                     contentDescription = null,
-                    tint = if (rule.isMet) FitColors.Teal.t500 else theme.textTertiary,
+                    tint = if (rule.isMet) FitInk.teal else theme.textTertiary,
                     modifier = Modifier.size(12.dp)
                 )
                 Text(

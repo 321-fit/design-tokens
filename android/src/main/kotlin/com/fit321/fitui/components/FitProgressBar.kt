@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -54,8 +55,8 @@ fun FitProgressBar(
     val theme = LocalFitTheme.current
     val ratio = progress.coerceIn(0f, 1f)
     val fill: Color = when (tone) {
-        FitProgressTone.Brand -> FitColors.Teal.t500
-        FitProgressTone.Warning -> FitColors.warning
+        FitProgressTone.Brand -> FitInk.teal
+        FitProgressTone.Warning -> FitInk.yellow
         FitProgressTone.Neutral -> theme.textTertiary
     }
     val trackColor = when (track) {

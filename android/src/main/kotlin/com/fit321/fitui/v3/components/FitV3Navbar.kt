@@ -61,7 +61,7 @@ fun <T> FitV3Navbar(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(pill)
-                        .then(if (active) Modifier.background(FitColors.selectionGradient, pill) else Modifier)
+                        .then(if (active) Modifier.background(palette.navbarActiveFill, pill) else Modifier)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,

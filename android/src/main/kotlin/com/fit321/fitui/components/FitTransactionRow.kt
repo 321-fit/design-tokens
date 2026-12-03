@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -47,8 +48,8 @@ fun FitTransactionRow(
     }
     val amountColor: Color = when {
         isPending -> theme.textTertiary
-        type == FitTransactionType.Refund -> FitColors.Red.r400
-        else -> FitColors.Teal.t500
+        type == FitTransactionType.Refund -> FitInk.red
+        else -> FitInk.teal
     }
 
     Row(

@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,9 +70,9 @@ fun FitStatStrip(
                     item.value,
                     style = FitFont.body1.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
                     color = when (item.tone) {
-                        FitStatStripTone.Accent -> FitColors.Teal.t500
-                        FitStatStripTone.Warning -> FitColors.Yellow.y400
-                        FitStatStripTone.Danger -> FitColors.Red.r400
+                        FitStatStripTone.Accent -> FitInk.teal
+                        FitStatStripTone.Warning -> FitInk.yellow
+                        FitStatStripTone.Danger -> FitInk.red
                         FitStatStripTone.Neutral -> theme.textPrimary
                     }
                 )

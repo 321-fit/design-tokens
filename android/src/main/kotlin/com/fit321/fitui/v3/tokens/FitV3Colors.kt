@@ -141,6 +141,8 @@ data class FitV3Palette(
     val surfaceHighlight: Color = Color.Transparent,
     /** `.ms-n.calm` — a count that is not asking for anything. */
     val calmCountFill: Color = Color(0x1FFFFFFF),
+    /** `.fit-navbar-item.active` — the selection wash on the dark looks, a neutral 6% on light. */
+    val navbarActiveFill: Brush = FitColors.selectionGradient,
 )
 
 object FitV3Colors {
@@ -401,6 +403,7 @@ object FitV3Colors {
         onAccent = FitColors.Gray.white,
         surfaceHighlight = Color(0xE6FFFFFF),
         calmCountFill = Color(0x1212161A),
+        navbarActiveFill = SolidColor(Color(0x0F12161A)),
     )
 
     val pickTick = Color(0xFF06251F)

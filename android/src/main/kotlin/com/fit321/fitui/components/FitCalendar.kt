@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -137,7 +138,7 @@ fun FitDayButton(
             ),
             color = when {
                 isSelected -> theme.textPrimary
-                isToday -> FitColors.brandPrimary
+                isToday -> FitInk.blue
                 else -> theme.textSecondary
             }
         )
@@ -148,8 +149,8 @@ fun FitDayButton(
             modifier = Modifier.height(4.dp),
             horizontalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            DotSlot(FitDayEventType.Personal in events, FitColors.Teal.t500)
-            DotSlot(FitDayEventType.Group    in events, FitColors.brandPrimary)
+            DotSlot(FitDayEventType.Personal in events, FitInk.teal)
+            DotSlot(FitDayEventType.Group    in events, FitInk.blue)
             DotSlot(FitDayEventType.External in events, theme.textTertiary)
         }
     }
@@ -278,12 +279,12 @@ fun FitCalEvent(
     // the stripe its own colour (yellow / red) so the whole tile reads one signal, not a teal
     // stripe fighting a yellow border. Planned / finished fall back to the TYPE colour.
     val leftAccent: Color = when (status) {
-        FitCalEventStatus.Request, FitCalEventStatus.Review, FitCalEventStatus.Awaiting -> FitColors.Yellow.y600
-        FitCalEventStatus.Missed -> FitColors.error
+        FitCalEventStatus.Request, FitCalEventStatus.Review, FitCalEventStatus.Awaiting -> FitInk.yellowDeep
+        FitCalEventStatus.Missed -> FitInk.red
         else -> when (type) {
-            is FitCalEventType.Personal  -> FitColors.Teal.t500
+            is FitCalEventType.Personal  -> FitInk.teal
             is FitCalEventType.SelfPaced -> FitColors.Violet.v500
-            is FitCalEventType.Group     -> FitColors.brandPrimary
+            is FitCalEventType.Group     -> FitInk.blue
             is FitCalEventType.External  -> theme.textTertiary
             is FitCalEventType.CrossRole -> theme.textTertiary
             is FitCalEventType.Custom    -> theme.textTertiary   // solid; cross-role uses dashed
@@ -292,9 +293,9 @@ fun FitCalEvent(
     // Awaiting = yellow DASHED, no fill (you wait); request/review/missed = solid perimeter.
     val awaitingDashed = status == FitCalEventStatus.Awaiting
     val borderColor: Color? = when (status) {
-        FitCalEventStatus.Request, FitCalEventStatus.Review -> FitColors.Yellow.y600
-        FitCalEventStatus.Awaiting -> FitColors.Yellow.y600
-        FitCalEventStatus.Missed   -> FitColors.error
+        FitCalEventStatus.Request, FitCalEventStatus.Review -> FitInk.yellowDeep
+        FitCalEventStatus.Awaiting -> FitInk.yellowDeep
+        FitCalEventStatus.Missed   -> FitInk.red
         else -> null
     }
     val outerOpacity: Float = when {
@@ -683,8 +684,8 @@ fun FitTimeline(
                 modifier = Modifier.offset(y = y - 1.dp).padding(start = 44.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(Modifier.size(8.dp).clip(CircleShape).background(FitColors.brandPrimary))
-                Box(Modifier.height(2.dp).fillMaxWidth().background(FitColors.brandPrimary))
+                Box(Modifier.size(8.dp).clip(CircleShape).background(FitInk.blue))
+                Box(Modifier.height(2.dp).fillMaxWidth().background(FitInk.blue))
             }
         }
     }

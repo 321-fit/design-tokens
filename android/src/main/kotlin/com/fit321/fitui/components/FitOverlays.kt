@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.FitInk
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -196,9 +197,9 @@ fun FitCalEventPill(text: String, status: FitCalEventPillStatus) {
     // Same rule in both themes; the outline reads on light and dark alike because the hue,
     // not a surface fill, is doing the work. Canon: event-statuses.md § status pills.
     val accent = when (status) {
-        FitCalEventPillStatus.Request, FitCalEventPillStatus.Review -> FitColors.Yellow.y600
-        FitCalEventPillStatus.Awaiting -> FitColors.Yellow.y600
-        FitCalEventPillStatus.Missed -> FitColors.error
+        FitCalEventPillStatus.Request, FitCalEventPillStatus.Review -> FitInk.yellowDeep
+        FitCalEventPillStatus.Awaiting -> FitInk.yellowDeep
+        FitCalEventPillStatus.Missed -> FitInk.red
     }
     val outlined = status == FitCalEventPillStatus.Awaiting
     Box(
@@ -272,7 +273,7 @@ fun FitSnackbarContent(
                 Text(
                     actionLabel!!,
                     style = FitFont.body2.copy(fontWeight = FontWeight.Medium),
-                    color = FitColors.Teal.t500,
+                    color = FitInk.teal,
                     maxLines = 1,
                     modifier = Modifier.clickable { onAction!!() }
                 )
@@ -306,7 +307,7 @@ fun FitSnackbar(
         FitSnackbarContent(
             message = message,
             modifier = Modifier.padding(horizontal = FitSpacing.sp5),
-            dotColor = if (showDot) FitColors.Yellow.y400 else null,
+            dotColor = if (showDot) FitInk.yellow else null,
             actionLabel = actionLabel,
             onAction = onAction
         )
@@ -332,8 +333,8 @@ fun FitToast(
         if (isVisible) { delay(durationMs); onDismiss() }
     }
     val borderColor = when (type) {
-        FitToastType.Success -> FitColors.Teal.t500
-        FitToastType.Error -> FitColors.error
+        FitToastType.Success -> FitInk.teal
+        FitToastType.Error -> FitInk.red
         FitToastType.Info -> fitAccent()
     }
     // A toast floats over a screen, so it takes the skin's own floating surface rather than the
@@ -468,12 +469,12 @@ fun FitContextMenuTrigger(
                     text = {
                         Text(
                             item.title,
-                            color = if (item.destructive) FitColors.error else theme.textPrimary
+                            color = if (item.destructive) FitInk.red else theme.textPrimary
                         )
                     },
                     onClick = { expanded = false; item.onClick() },
                     leadingIcon = item.icon?.let {
-                        { Icon(it, null, tint = if (item.destructive) FitColors.error else theme.textSecondary) }
+                        { Icon(it, null, tint = if (item.destructive) FitInk.red else theme.textSecondary) }
                     }
                 )
             }
