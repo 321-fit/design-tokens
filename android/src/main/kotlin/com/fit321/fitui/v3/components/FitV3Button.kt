@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 import com.fit321.fitui.v3.theme.LocalFitV3Palette
 import com.fit321.fitui.v3.tokens.FitV3Geometry
-import com.fit321.fitui.v3.tokens.FitV3Look
 import com.fit321.fitui.v3.tokens.FitV3Type
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -62,9 +61,9 @@ fun FitButton(
         FitV3ButtonStyle.Destructive -> Color.Transparent
         FitV3ButtonStyle.Text -> Color.Transparent
     }
-    // Tinted spells a disabled CTA out as a glass plate (`.k-cta-white .fit-btn-primary:disabled`):
+    // The dark looks spell a disabled CTA out as a glass plate (`.k-cta-white .fit-btn-primary:disabled`):
     // the white button faded to 40% read as a grey slab with a dark label, i.e. still a button.
-    val glassDisabled = !enabled && style == FitV3ButtonStyle.Primary && palette.look == FitV3Look.Tinted
+    val glassDisabled = !enabled && style == FitV3ButtonStyle.Primary && palette.look.isDark
     val fillNow = if (glassDisabled) SolidColor(palette.disabledCtaFill) else fill
     val inkNow = if (glassDisabled) palette.disabledCtaInk else ink
     val edgeNow = if (glassDisabled) Color.Transparent else edge

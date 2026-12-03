@@ -85,19 +85,19 @@ fun RowScope.FitActionCircle(
     }
     val border = when (style) {
         FitActionCircleStyle.Outline -> palette.circleOutline
-        FitActionCircleStyle.Ask -> FitColors.Teal.t500
+        FitActionCircleStyle.Ask -> palette.accent
         else -> null
     }
     val ink = when (style) {
         FitActionCircleStyle.Primary -> palette.ctaLabel
         FitActionCircleStyle.Danger -> FitColors.Gray.white
-        FitActionCircleStyle.Ask -> FitColors.Teal.t500
+        FitActionCircleStyle.Ask -> palette.accent
         FitActionCircleStyle.Outline -> palette.textPrimary
     }
     val labelColor = when (style) {
         FitActionCircleStyle.Primary -> palette.actionPrimaryLabel
         FitActionCircleStyle.Danger -> palette.textError
-        FitActionCircleStyle.Ask -> FitColors.Teal.t500
+        FitActionCircleStyle.Ask -> palette.accent
         FitActionCircleStyle.Outline -> palette.textPrimary
     }
     Column(
@@ -221,8 +221,8 @@ fun FitNeedsChip(
     val shape = RoundedCornerShape(FitV3Geometry.chipRadius)
     val dot = when (tone) {
         FitNeedsTone.Money -> palette.textError
-        FitNeedsTone.Question -> FitColors.brandPrimary
-        FitNeedsTone.Review -> FitColors.Yellow.y400
+        FitNeedsTone.Question -> palette.accentBlue
+        FitNeedsTone.Review -> palette.warningInk
         FitNeedsTone.Waiting -> FitColors.Gray.g500
         null -> Color.Transparent
     }

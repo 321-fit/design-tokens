@@ -233,7 +233,7 @@ fun FitProfileStats(
                 Text(
                     text = stat.value,
                     style = FitV3Type.statValue,
-                    color = if (stat.accent) FitColors.Teal.t500 else palette.textPrimary,
+                    color = if (stat.accent) palette.accent else palette.textPrimary,
                     textAlign = TextAlign.Center,
                 )
                 Text(

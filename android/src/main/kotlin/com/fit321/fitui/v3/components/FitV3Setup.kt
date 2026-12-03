@@ -51,7 +51,6 @@ import androidx.compose.ui.unit.dp
 import com.fit321.designtokens.R
 import com.fit321.fitui.tokens.FitColors
 import com.fit321.fitui.v3.tokens.FitV3Colors
-import com.fit321.fitui.v3.tokens.FitV3Look
 import com.fit321.fitui.v3.theme.LocalFitV3Palette
 import com.fit321.fitui.v3.tokens.FitV3Geometry
 import com.fit321.fitui.v3.tokens.FitV3Type
@@ -71,7 +70,7 @@ fun FitStepProgress(
         animationSpec = tween(300),
         label = "step",
     )
-    val fill: Brush = if (palette.look == FitV3Look.Tinted) {
+    val fill: Brush = if (palette.look.isDark) {
         SolidColor(palette.textPrimary)
     } else {
         FitColors.brandGradient
@@ -359,7 +358,7 @@ fun FitSetupStrip(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = FitV3Type.stripTitle, color = FitColors.Teal.t500)
+            Text(text = title, style = FitV3Type.stripTitle, color = LocalFitV3Palette.current.accent)
             if (subtitle != null) {
                 Text(text = subtitle, style = FitV3Type.stripSub, color = palette.textSecondary)
             }
@@ -394,7 +393,7 @@ fun FitNearPill(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (icon != null) {
-            CompositionLocalProvider(LocalContentColor provides FitColors.Teal.t500) { icon() }
+            CompositionLocalProvider(LocalContentColor provides LocalFitV3Palette.current.accent) { icon() }
         }
         Text(text = text, style = FitV3Type.chip, color = palette.textPrimary)
     }
@@ -511,7 +510,7 @@ fun FitStepBadge(number: Int, modifier: Modifier = Modifier, done: Boolean = fal
             .size(FitV3Geometry.stepBadge)
             .then(
                 if (done) {
-                    Modifier.background(FitColors.Teal.t500, CircleShape)
+                    Modifier.background(LocalFitV3Palette.current.accent, CircleShape)
                 } else {
                     Modifier.border(1.5.dp, FitV3Colors.stepBadgeRing, CircleShape)
                 },
@@ -522,11 +521,11 @@ fun FitStepBadge(number: Int, modifier: Modifier = Modifier, done: Boolean = fal
             Icon(
                 painter = painterResource(R.drawable.ic_fit_check),
                 contentDescription = null,
-                tint = FitColors.Gray.g900,
+                tint = LocalFitV3Palette.current.onAccent,
                 modifier = Modifier.size(16.dp),
             )
         } else {
-            Text(text = number.toString(), style = FitV3Type.stepBadge, color = FitColors.Teal.t500)
+            Text(text = number.toString(), style = FitV3Type.stepBadge, color = LocalFitV3Palette.current.accent)
         }
     }
 }

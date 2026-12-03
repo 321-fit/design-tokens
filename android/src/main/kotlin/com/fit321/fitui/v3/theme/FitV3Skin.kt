@@ -30,7 +30,7 @@ import com.fit321.fitui.v3.tokens.FitV3Palette
  */
 @Composable
 fun FitV3Skin(
-    look: FitV3Look = FitV3Look.Tinted,
+    look: FitV3Look = FitV3Look.Graphite,
     /**
      * False for something that is already *on* a rework screen — a sheet or a dialog opened
      * over one. The canvas is the screen's own gradient; painting a second one behind an

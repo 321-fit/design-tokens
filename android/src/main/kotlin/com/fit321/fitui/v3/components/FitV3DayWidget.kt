@@ -191,7 +191,7 @@ fun FitDayWidget(
             Text(
                 text = linkLabel,
                 style = FitV3Type.fieldLabel,
-                color = FitColors.Teal.t500,
+                color = LocalFitV3Palette.current.accent,
                 modifier = Modifier.padding(top = 10.dp),
             )
         }

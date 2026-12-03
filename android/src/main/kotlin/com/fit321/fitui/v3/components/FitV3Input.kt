@@ -64,7 +64,7 @@ fun FitInput(
     val shape = RoundedCornerShape(FitV3Geometry.fieldRadius)
     val edge = when {
         errorText != null -> palette.textError
-        focused -> FitColors.Teal.t600
+        focused -> LocalFitV3Palette.current.accent
         else -> null
     }
     Column(modifier = modifier.fillMaxWidth()) {
@@ -105,7 +105,7 @@ fun FitInput(
                 singleLine = singleLine,
                 minLines = minLines,
                 textStyle = FitV3Type.fieldText.copy(color = palette.textPrimary),
-                cursorBrush = SolidColor(FitColors.Teal.t600),
+                cursorBrush = SolidColor(LocalFitV3Palette.current.accent),
                 interactionSource = interaction,
                 keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
                 visualTransformation = visualTransformation,
@@ -197,7 +197,7 @@ fun FitSearchField(
                 onValueChange = onValueChange,
                 singleLine = true,
                 textStyle = FitV3Type.fieldText.copy(color = palette.textPrimary),
-                cursorBrush = SolidColor(FitColors.Teal.t600),
+                cursorBrush = SolidColor(LocalFitV3Palette.current.accent),
                 modifier = Modifier.fillMaxWidth(),
             )
             if (value.isEmpty()) {

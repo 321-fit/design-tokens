@@ -67,9 +67,10 @@ fun FitSessionType.plateBrush(): Brush = when (this) {
     FitSessionType.SelfPaced -> FitColors.selfPacedTypeGradient
 }
 
+@Composable
 fun FitSessionType.plateInk(): Color = when (this) {
-    FitSessionType.Personal -> FitColors.Teal.t500
-    FitSessionType.Group -> FitColors.Blue.b500
+    FitSessionType.Personal -> LocalFitV3Palette.current.accent
+    FitSessionType.Group -> LocalFitV3Palette.current.accentBlue
     FitSessionType.SelfPaced -> FitColors.Violet.v400
 }
 
@@ -285,7 +286,7 @@ fun FitCheckCircle(
             .alpha(if (enabled) 1f else 0.35f)
             .size(FitV3Geometry.checkCircle)
             .background(
-                color = if (on) FitColors.Teal.t500 else Color.Transparent,
+                color = if (on) LocalFitV3Palette.current.accent else Color.Transparent,
                 shape = CircleShape,
             )
             .then(if (on) Modifier else Modifier.border(1.5.dp, palette.pickRing, CircleShape)),
