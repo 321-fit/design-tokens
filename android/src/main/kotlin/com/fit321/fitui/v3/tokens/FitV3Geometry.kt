@@ -26,6 +26,9 @@ object FitV3Geometry {
     val selectionChipHeight = 48.dp
 
     val footerCtaHeight = 50.dp
+
+    /** `.kd-cover-acts .fit-btn`: a CTA that sits on a card rather than in the footer. */
+    val compactCtaHeight = 40.dp
     val footerCtaSide = 20.dp
     val footerCtaBottom = 26.dp
 
