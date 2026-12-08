@@ -1,5 +1,6 @@
 package com.fit321.fitui.v3.components
 
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,6 +41,8 @@ fun FitButton(
     enabled: Boolean = true,
     loading: Boolean = false,
     leading: (@Composable () -> Unit)? = null,
+    /** On a card rather than in the footer: 40 tall, 14px words. */
+    compact: Boolean = false,
     onClick: () -> Unit,
 ) {
     val palette = LocalFitV3Palette.current
@@ -71,7 +74,7 @@ fun FitButton(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(FitV3Geometry.footerCtaHeight)
+            .height(if (compact) FitV3Geometry.compactCtaHeight else FitV3Geometry.footerCtaHeight)
             .alpha(if (enabled || glassDisabled) 1f else 0.4f)
             .then(
                 if (lift > 0.dp) {
@@ -108,7 +111,12 @@ fun FitButton(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     leading?.invoke()
-                    Text(text = title, style = FitV3Type.rowTitle, color = inkNow, maxLines = 1)
+                    Text(
+                        text = title,
+                        style = if (compact) FitV3Type.rowTitle.copy(fontSize = 14.sp) else FitV3Type.rowTitle,
+                        color = inkNow,
+                        maxLines = 1,
+                    )
                 }
             }
         }

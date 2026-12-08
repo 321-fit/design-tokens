@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -46,6 +47,10 @@ import com.fit321.fitui.v3.tokens.FitV3Type
  * With no [media] the cover shows the prototype's stand-in picture, for things that carry no
  * image of their own. With no [action] it is an introduction rather than a door — the buttons
  * that act on it sit under it.
+ *
+ * [button] is `.kd-cover`: the action as a full-width primary button along the bottom instead of
+ * the corner link, on a taller cover so a longer line under the title clears it. The card itself
+ * is then not a door; only the button acts.
  */
 @Composable
 fun FitCoverCard(
@@ -58,13 +63,22 @@ fun FitCoverCard(
     attention: Boolean = false,
     empty: Boolean = false,
     media: (@Composable BoxScope.() -> Unit)? = null,
+    button: String? = null,
+    onButton: () -> Unit = {},
 ) {
     val palette = LocalFitV3Palette.current
     val shape = RoundedCornerShape(FitV3Geometry.panelRadius)
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(if (empty) COVER_EMPTY_HEIGHT else COVER_HEIGHT)
+            .then(
+                when {
+                    // Grows with its words, so a longer line on a narrow phone never reaches the button.
+                    button != null -> Modifier.heightIn(min = COVER_BUTTON_HEIGHT)
+                    empty -> Modifier.height(COVER_EMPTY_HEIGHT)
+                    else -> Modifier.height(COVER_HEIGHT)
+                },
+            )
             .clip(shape)
             .then(if (empty) Modifier.background(coverEmptyWash) else Modifier.drawBehind { drawCoverStandIn() })
             .then(
@@ -78,13 +92,9 @@ fun FitCoverCard(
     ) {
         if (!empty) {
             media?.invoke(this)
-            Box(modifier = Modifier.fillMaxSize().background(coverScrim))
+            Box(modifier = Modifier.matchParentSize().background(coverScrim))
         }
-        Column(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp),
-        ) {
+        val words: @Composable () -> Unit = {
             kicker?.let {
                 Text(
                     text = it.uppercase(),
@@ -107,6 +117,29 @@ fun FitCoverCard(
                 )
             }
         }
+        if (button != null) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = COVER_BUTTON_HEIGHT)
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 14.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column { words() }
+                FitButton(
+                    title = button,
+                    compact = true,
+                    onClick = onButton,
+                    modifier = Modifier.padding(top = COVER_BUTTON_GAP),
+                )
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp),
+            ) { words() }
+        }
         if (action != null) Row(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
@@ -127,6 +160,8 @@ fun FitCoverCard(
 
 private val COVER_HEIGHT = 178.dp
 private val COVER_EMPTY_HEIGHT = 160.dp
+private val COVER_BUTTON_HEIGHT = 216.dp
+private val COVER_BUTTON_GAP = 20.dp
 
 // `--cd-img-gym`: the prototype's stand-in picture, two stops of its gradient.
 /**
