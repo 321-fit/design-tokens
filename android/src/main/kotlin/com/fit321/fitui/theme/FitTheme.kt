@@ -72,9 +72,21 @@ data class FitSkin(
      */
     val calCrossRole: Color,
     val isLight: Boolean,
+    /** A face without a photo: the rework's raised plate (`.fit-avatar`), not the brand gradient. */
+    val avatarPlate: Color? = null,
+    val avatarInk: Color? = null,
 )
 
-data class FitSkinCta(val fill: Brush, val ink: Color)
+data class FitSkinCta(
+    val fill: Brush,
+    val ink: Color,
+    /**
+     * A dead CTA on a dark look: the rework's glass plate (`.k-cta-white .fit-btn-primary:disabled`).
+     * Null on a light look, where a dead CTA is the live one faded, as FitV3 draws it.
+     */
+    val disabledFill: Color? = null,
+    val disabledInk: Color? = null,
+)
 
 /**
  * Light or dark, asked rather than guessed.

@@ -68,14 +68,24 @@ fun FitHeader(
     trailing: (@Composable () -> Unit)? = null
 ) {
     val theme = LocalFitTheme.current
+    // Under the rework skin the header is the v25 one (`.fit-header`, `.fit-header-back`): no
+    // plate over the canvas, a 40dp back circle, 2/6 vertical padding — the same bar the
+    // redrawn screens get from FitV3Header, so a restyled screen next to one doesn't jump.
+    val skinned = LocalFitSkin.current != null
     Box(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             // Transparent for a header that floats over media — a cover photo, a video. The
             // opaque plate is right everywhere else and stays the default.
-            .background(if (transparent) Color.Transparent else theme.screenBg)
-            .padding(horizontal = FitSpacing.sp4, vertical = FitSpacing.sp2)
+            .background(if (transparent || skinned) Color.Transparent else theme.screenBg)
+            .then(
+                if (skinned) {
+                    Modifier.padding(start = FitSpacing.sp4, end = FitSpacing.sp4, top = 2.dp, bottom = 6.dp)
+                } else {
+                    Modifier.padding(horizontal = FitSpacing.sp4, vertical = FitSpacing.sp2)
+                },
+            )
     ) {
         // A caller-built leading wins over the back button, the way trailing wins over the
         // icon list: a header starts with a close, a cancel or a step counter often enough
@@ -91,7 +101,7 @@ fun FitHeader(
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .size(FitSize.iconBtnSize)
+                    .size(if (skinned) SkinnedBackSize else FitSize.iconBtnSize)
                     .clip(CircleShape)
                     .background(LocalFitSkin.current?.circle ?: theme.surfaceHigh)
                     .then(
@@ -106,7 +116,7 @@ fun FitHeader(
                     painter = painterResource(R.drawable.ic_fit_chevron_left),
                     contentDescription = null,
                     tint = theme.textPrimary,
-                    modifier = Modifier.size(FitSize.iconMd)
+                    modifier = Modifier.size(if (skinned) SkinnedBackIcon else FitSize.iconMd)
                 )
             }
         }
@@ -329,3 +339,6 @@ fun FitTicket(
         }
     }
 }
+
+private val SkinnedBackSize = 40.dp
+private val SkinnedBackIcon = 18.dp

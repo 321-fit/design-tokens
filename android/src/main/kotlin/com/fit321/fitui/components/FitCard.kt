@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,7 +51,7 @@ fun FitCard(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(FitRadius.card),
     surface: Color? = null,
-    contentPadding: PaddingValues = PaddingValues(FitSpacing.sp5),
+    contentPadding: PaddingValues = PaddingValues(FitSpacing.sp4),
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(FitSpacing.sp3),
     title: String? = null,
     onEdit: (() -> Unit)? = null,
@@ -77,7 +78,8 @@ fun FitCard(
                 Text(
                     text = title,
                     color = theme.textPrimary,
-                    style = FitFont.heading3
+                    // `.fit-card-title`: 18/500.
+                    style = FitFont.heading3.copy(fontSize = 18.sp, lineHeight = 24.sp)
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 if (onEdit != null) {

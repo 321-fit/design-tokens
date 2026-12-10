@@ -171,6 +171,8 @@ fun FitV3Snackbar(
     modifier: Modifier = Modifier,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
+    /** `.snack-dot`: a 6px mark before the text — what kind of news it is (an error reads red). */
+    dot: Color? = null,
 ) {
     val palette = LocalFitV3Palette.current
     val shape = RoundedCornerShape(percent = 50)
@@ -183,6 +185,7 @@ fun FitV3Snackbar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (dot != null) Box(modifier = Modifier.size(6.dp).background(dot, CircleShape))
         Text(
             text = text,
             style = FitV3Type.identityContext,

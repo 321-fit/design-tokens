@@ -330,12 +330,19 @@ private fun FitAvatarPlate(
     // Group has its own defaults rather than its own hardcoded colours: a cohort tile is
     // brand-tinted unless the screen says otherwise, and screens do — a faceless client
     // placeholder is a plain surface plate with the same glyph on it.
+    val skin = LocalFitSkin.current
     val plate = bg ?: if (kind == FitAvatarKind.Group) {
         SolidColor(LocalFitTheme.current.bgBrandSubtle)
     } else {
-        FitColors.brandGradient
+        skin?.avatarPlate?.let(::SolidColor) ?: FitColors.brandGradient
     }
-    val ink = textColor ?: if (kind == FitAvatarKind.Group) FitInk.teal else Color.White
+    val ink = textColor ?: if (kind == FitAvatarKind.Group) {
+        FitInk.teal
+    } else if (bg == null) {
+        skin?.avatarInk ?: Color.White
+    } else {
+        Color.White
+    }
     Box(
         modifier = modifier
             .size(diameter)

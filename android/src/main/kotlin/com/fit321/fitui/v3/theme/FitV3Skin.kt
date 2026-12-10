@@ -47,6 +47,8 @@ fun FitV3Skin(
             cta = FitSkinCta(
                 fill = Brush.verticalGradient(palette.ctaStops.map { it.second }),
                 ink = palette.ctaLabel,
+                disabledFill = palette.disabledCtaFill.takeIf { look.isDark },
+                disabledInk = palette.disabledCtaInk.takeIf { look.isDark },
             ),
             overlay = palette.material,
             overlayEdge = palette.materialEdge,
@@ -57,6 +59,8 @@ fun FitV3Skin(
             calTaken = palette.surface,
             calCrossRole = palette.quietLift,
             isLight = look == FitV3Look.Light,
+            avatarPlate = palette.raised,
+            avatarInk = palette.textPrimary,
         )
     }
     FitV3Theme(look = look) {
