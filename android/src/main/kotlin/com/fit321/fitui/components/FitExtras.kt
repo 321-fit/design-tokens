@@ -1,5 +1,6 @@
 package com.fit321.fitui.components
 
+import com.fit321.fitui.theme.LocalFitSkin
 import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -94,15 +95,18 @@ fun FitInput(
                 color = theme.textSecondary
             )
         }
+        // The rework's field is rounder (`.fit-input`, 14) than the shipped one; a restyled form
+        // next to a redrawn one would otherwise show two corner radii on the same kind of field.
+        val fieldShape = RoundedCornerShape(if (LocalFitSkin.current != null) SKINNED_FIELD_RADIUS else FitRadius.input)
         Box(
             modifier = modifier
                 .fillMaxWidth()
                 .height(height)
-                .clip(RoundedCornerShape(FitRadius.input))
+                .clip(fieldShape)
                 .background(theme.surfaceLow)
                 .then(
                     if (isError)
-                        Modifier.border(1.dp, FitInk.red, RoundedCornerShape(FitRadius.input))
+                        Modifier.border(1.dp, FitInk.red, fieldShape)
                     else Modifier
                 )
                 .padding(horizontal = 12.dp),
@@ -239,3 +243,5 @@ fun FitRating(
         }
     }
 }
+
+private val SKINNED_FIELD_RADIUS = 14.dp
