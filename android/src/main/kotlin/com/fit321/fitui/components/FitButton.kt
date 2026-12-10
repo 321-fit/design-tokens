@@ -74,7 +74,14 @@ fun FitButton(
     }
 
     val skinCta = LocalFitSkin.current?.cta
-    val fg: Color = when (effectiveStyle) {
+    // Under the skin a dead CTA is the v3 one: glass on a dark look, the live CTA faded on a
+    // light one — not the outline, which no redrawn screen beside it draws.
+    val skinGlass = effectiveStyle == FitButtonStyle.Disabled && skinCta?.disabledFill != null
+    val skinFaded = effectiveStyle == FitButtonStyle.Disabled && skinCta != null && skinCta.disabledFill == null
+    val fg: Color = when {
+        skinGlass -> skinCta?.disabledInk ?: theme.textTertiary
+        skinFaded -> skinCta?.ink ?: Color.White
+        else -> when (effectiveStyle) {
         FitButtonStyle.Primary -> skinCta?.ink ?: Color.White
         FitButtonStyle.Secondary -> theme.textPrimary
         FitButtonStyle.Destructive,
@@ -82,9 +89,14 @@ fun FitButton(
         FitButtonStyle.DestructiveMinimal -> FitInk.red
         FitButtonStyle.DestructiveHigh -> Color.White
         FitButtonStyle.Disabled -> theme.textTertiary
+        }
     }
 
-    val bgModifier = when (effectiveStyle) {
+    val bgModifier = if (skinGlass) {
+        Modifier.background(color = skinCta?.disabledFill ?: Color.Transparent, shape = CircleShape)
+    } else if (skinFaded) {
+        Modifier.background(brush = skinCta?.fill ?: FitColors.brandGradient, shape = CircleShape)
+    } else when (effectiveStyle) {
         FitButtonStyle.Primary ->
             Modifier.background(brush = skinCta?.fill ?: FitColors.brandGradient, shape = CircleShape)
         FitButtonStyle.Secondary ->
@@ -104,7 +116,7 @@ fun FitButton(
     val borderModifier: Modifier = when (effectiveStyle) {
         FitButtonStyle.Secondary -> Modifier.border(1.dp, theme.divider, CircleShape)
         FitButtonStyle.DestructiveLow -> Modifier.border(1.dp, FitInk.red, CircleShape)
-        FitButtonStyle.Disabled -> Modifier.border(1.dp, theme.divider, CircleShape)
+        FitButtonStyle.Disabled -> if (skinCta != null) Modifier else Modifier.border(1.dp, theme.divider, CircleShape)
         else -> Modifier
     }
 
@@ -113,6 +125,7 @@ fun FitButton(
             modifier = modifier
                 .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
                 .height(height)
+                .then(if (skinFaded) Modifier.alpha(SKIN_FADED_ALPHA) else Modifier)
                 .clip(CircleShape)
                 .then(bgModifier)
                 .then(borderModifier)
@@ -134,3 +147,5 @@ fun FitButton(
         }
     }
 }
+
+private const val SKIN_FADED_ALPHA = 0.4f
