@@ -126,28 +126,6 @@ fun FitSkeletonBlock(width: Dp? = null, height: Dp = 14.dp) {
 }
 
 @Composable
-fun FitSkeletonBtn() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(40.dp)
-            .clip(CircleShape)
-            .fitShimmer()
-    )
-}
-
-@Composable
-fun FitSkeletonStrip() {
-    val theme = LocalFitTheme.current
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(36.dp)
-            .background(theme.divider.copy(alpha = 0.3f))
-    )
-}
-
-@Composable
 fun FitSkeletonRow(content: @Composable RowScope.() -> Unit) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(FitSpacing.sp3),
