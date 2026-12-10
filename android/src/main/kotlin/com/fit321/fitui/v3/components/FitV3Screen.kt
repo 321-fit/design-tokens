@@ -27,11 +27,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fit321.designtokens.R
 import com.fit321.fitui.v3.theme.LocalFitV3Palette
@@ -195,11 +193,3 @@ fun FitV3Footer(
     )
 }
 
-@Composable
-fun FitV3Bar(
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    val palette = LocalFitV3Palette.current
-    Box(modifier = modifier.fillMaxWidth().background(palette.bar)) { content() }
-}

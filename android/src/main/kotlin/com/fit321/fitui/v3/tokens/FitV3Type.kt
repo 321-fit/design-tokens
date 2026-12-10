@@ -79,7 +79,6 @@ object FitV3Type {
     val coverSub = style(13, FontWeight.Normal, 18)
     val coverGo = style(15, FontWeight.SemiBold, 20)
     val roleChip = style(14, FontWeight.SemiBold, 19)
-    val stripeMark = style(16, FontWeight.Bold, 20)
 
     val clipDuration = style(12, FontWeight.SemiBold, 16)
 

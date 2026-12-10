@@ -6,13 +6,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -20,12 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -120,24 +114,6 @@ fun FitKeyValue(
     }
 }
 
-/** The stack [FitKeyValue] rows live in: one surface, hairlines between. */
-@Composable
-fun FitKeyValueGroup(
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScopeMarker.() -> Unit,
-) {
-    val palette = LocalFitV3Palette.current
-    val shape = RoundedCornerShape(FitV3Geometry.fieldRadius)
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(palette.surface, shape)
-            .clip(shape),
-    ) {
-        ColumnScopeMarker(palette.divider).content()
-    }
-}
-
 /** Lets [FitKeyValueGroup] draw the hairline between rows without the caller remembering to. */
 class ColumnScopeMarker internal constructor(private val divider: Color) {
     private var drawn = false
@@ -148,63 +124,6 @@ class ColumnScopeMarker internal constructor(private val divider: Color) {
         drawn = true
         FitKeyValue(label = label, value = value, muted = muted)
     }
-}
-
-/**
- * One choice of two or three, each taking an equal share — `fit-ui.css .fit-selection-chip`.
- *
- * Not [FitSegmented]: that one switches between views of the same screen and slides a pill. This
- * one is a form answer — ID type, payout destination, how far a home visit may be — and stays
- * where the finger left it.
- */
-@Composable
-fun RowScope.FitSelectionChip(
-    label: String,
-    selected: Boolean,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    onClick: () -> Unit = {},
-    leading: (@Composable () -> Unit)? = null,
-) {
-    val palette = LocalFitV3Palette.current
-    val shape = RoundedCornerShape(FitV3Geometry.fieldRadius)
-    Row(
-        modifier = modifier
-            .weight(1f)
-            .height(FitV3Geometry.selectionChipHeight)
-            .clip(shape)
-            .then(
-                if (selected) {
-                    Modifier
-                        .background(palette.selectedFill, shape)
-                        .border(1.dp, palette.selectedBorder, shape)
-                } else {
-                    Modifier.background(palette.surface, shape)
-                },
-            )
-            .clickable(enabled = enabled) { onClick() }
-            .padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-    ) {
-        if (leading != null) {
-            CompositionLocalProvider(LocalContentColor provides palette.textPrimary) { leading() }
-        }
-        Text(text = label, style = FitV3Type.selectionChip, color = palette.textPrimary)
-    }
-}
-
-/** The row [FitSelectionChip]s share, so the equal split happens once rather than per screen. */
-@Composable
-fun FitSelectionRow(
-    modifier: Modifier = Modifier,
-    content: @Composable RowScope.() -> Unit,
-) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        content = content,
-    )
 }
 
 /**

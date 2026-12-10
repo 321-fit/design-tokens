@@ -1,22 +1,16 @@
 package com.fit321.fitui.components
 
-import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ChatBubbleOutline
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PersonOutline
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,21 +18,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.fit321.designtokens.R
 import com.fit321.fitui.theme.LocalFitSkin
 import com.fit321.fitui.theme.LocalFitTheme
 import com.fit321.fitui.tokens.FitColors
 import com.fit321.fitui.tokens.FitFont
-import com.fit321.fitui.tokens.FitRadius
 import com.fit321.fitui.tokens.FitSize
 import com.fit321.fitui.tokens.FitSpacing
 
@@ -270,75 +260,9 @@ fun FitNavbar(
 // FitCard — content container with optional title + edit
 // ============================================================================
 
-@Composable
-fun FitCardRow(icon: ImageVector, text: String) = FitCardRow(text = text) { tint, size ->
-    Icon(icon, null, tint = tint, modifier = Modifier.size(size))
-}
-
-/** [FitCardRow] with a caller-supplied glyph — see the note on [FitChip]. */
-@Composable
-fun FitCardRow(text: String, leading: @Composable (tint: Color, size: Dp) -> Unit) {
-    val theme = LocalFitTheme.current
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(FitSpacing.sp2)
-    ) {
-        leading(theme.textSecondary, FitSize.iconMd)
-        Text(text, style = FitFont.body2, color = theme.textSecondary)
-    }
-}
-
 // ============================================================================
 // FitTicket — compact event summary card
 // ============================================================================
-
-@Composable
-fun FitTicket(
-    title: String,
-    time: String,
-    coachName: String,
-    coachInitials: String,
-    price: String,
-    meta: List<String> = emptyList(),
-    onTap: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
-) {
-    val theme = LocalFitTheme.current
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(FitRadius.md))
-            .background(theme.cardBg)
-            .then(if (onTap != null) Modifier.clickable { onTap() } else Modifier)
-            .padding(FitSpacing.sp4),
-        verticalArrangement = Arrangement.spacedBy(FitSpacing.sp3)
-    ) {
-        Row(verticalAlignment = Alignment.Top) {
-            Text(title, style = FitFont.button1, color = theme.textPrimary, modifier = Modifier.weight(1f))
-            Icon(ImageVector.vectorResource(R.drawable.ic_fit_chevron_right), null, tint = theme.textTertiary, modifier = Modifier.size(FitSize.iconMd))
-        }
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(FitSpacing.sp2)
-        ) {
-            Icon(Icons.Default.Schedule, null, tint = theme.textSecondary, modifier = Modifier.size(13.dp))
-            Text(time, style = FitFont.body2, color = theme.textSecondary)
-        }
-        if (meta.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(FitSpacing.sp2)) {
-                meta.forEach { Text(it, style = FitFont.caption, color = theme.textTertiary) }
-            }
-        }
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(FitSpacing.sp3)
-        ) {
-            FitAvatar(initials = coachInitials, size = FitAvatarSize.Sm)
-            Text(coachName, style = FitFont.body2.copy(fontWeight = FontWeight.Medium), color = theme.textPrimary, modifier = Modifier.weight(1f))
-            Text(price, style = FitFont.button2, color = FitInk.teal)
-        }
-    }
-}
 
 private val SkinnedBackSize = 40.dp
 private val SkinnedBackIcon = 18.dp

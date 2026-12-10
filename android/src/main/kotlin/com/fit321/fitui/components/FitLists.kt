@@ -15,10 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -31,8 +28,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.vectorResource
 import com.fit321.designtokens.R
@@ -162,122 +157,6 @@ enum class FitSettingsCardContext {
     Settings,
     Location,
     Space
-}
-
-@Composable
-fun FitSettingsCard(
-    icon: ImageVector,
-    title: String,
-    subtitle: String? = null,
-    addressOrSubtitle: String? = null,
-    context: FitSettingsCardContext = FitSettingsCardContext.Settings,
-    isDefault: Boolean = false,
-    trailing: FitSettingsTrailing = FitSettingsTrailing.Chevron,
-    destructive: Boolean = false,
-    onClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
-) = FitSettingsCard(
-    title = title,
-    subtitle = subtitle,
-    addressOrSubtitle = addressOrSubtitle,
-    context = context,
-    isDefault = isDefault,
-    trailing = trailing,
-    destructive = destructive,
-    onClick = onClick,
-    modifier = modifier,
-    leading = { tint, size -> Icon(icon, null, tint = tint, modifier = Modifier.size(size)) }
-)
-
-/**
- * [FitSettingsCard] with a caller-supplied leading glyph — see the note on [FitChip].
- *
- * The slot is handed the tint and size the row would have used, so a drawable passed in
- * still turns red on a destructive row and still shrinks inside the plate contexts,
- * rather than every caller re-deriving both.
- */
-@Composable
-fun FitSettingsCard(
-    title: String,
-    subtitle: String? = null,
-    addressOrSubtitle: String? = null,
-    context: FitSettingsCardContext = FitSettingsCardContext.Settings,
-    isDefault: Boolean = false,
-    trailing: FitSettingsTrailing = FitSettingsTrailing.Chevron,
-    destructive: Boolean = false,
-    onClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
-    leading: @Composable (tint: Color, size: Dp) -> Unit
-) {
-    val theme = LocalFitTheme.current
-    val titleColor = if (destructive) FitInk.red else theme.textPrimary
-    val effectiveSubtitle = when (context) {
-        FitSettingsCardContext.Location, FitSettingsCardContext.Space -> addressOrSubtitle
-            ?: subtitle
-
-        FitSettingsCardContext.Settings -> subtitle
-    }
-
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(FitRadius.settingsCard))
-            .background(theme.cardBg)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(FitSpacing.sp3),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(FitSpacing.sp3)
-    ) {
-        when (context) {
-            FitSettingsCardContext.Settings -> leading(titleColor, FitSize.settingsCardIcon)
-
-            FitSettingsCardContext.Location, FitSettingsCardContext.Space ->
-                Box(
-                    modifier = Modifier
-                        .size(FitSize.avatarMd)
-                        .clip(RoundedCornerShape(FitRadius.sm))
-                        .background(theme.surfaceHigher),
-                    contentAlignment = Alignment.Center
-                ) {
-                    leading(titleColor, FitSize.iconLg)
-                }
-        }
-
-        Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(FitSpacing.sp2)
-            ) {
-                Text(
-                    title,
-                    style = FitFont.body1,
-                    color = titleColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (isDefault) {
-                    FitBadge("Default", FitBadgeStyle.Accent)
-                }
-            }
-            if (effectiveSubtitle != null) {
-                val maxLines = if (context == FitSettingsCardContext.Settings) 2 else 1
-                Text(
-                    effectiveSubtitle,
-                    style = FitFont.body2,
-                    color = theme.textSecondary,
-                    maxLines = maxLines,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-
-        if (trailing == FitSettingsTrailing.Chevron) {
-            Icon(
-                ImageVector.vectorResource(R.drawable.ic_fit_chevron_right), null, tint = theme.textTertiary,
-                modifier = Modifier.size(FitSize.settingsCardChevron)
-            )
-        }
-    }
 }
 
 // ============================================================================

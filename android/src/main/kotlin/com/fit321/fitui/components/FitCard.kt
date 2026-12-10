@@ -12,10 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,12 +23,10 @@ import com.fit321.fitui.tokens.FitElevation
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.vectorResource
 import com.fit321.designtokens.R
 import com.fit321.fitui.theme.LocalFitTheme
 import com.fit321.fitui.theme.fitIsLight
-import com.fit321.fitui.tokens.FitColors
 import com.fit321.fitui.tokens.FitFont
 import com.fit321.fitui.tokens.FitRadius
 import com.fit321.fitui.tokens.FitSize
@@ -98,32 +93,3 @@ fun FitCard(
     }
 }
 
-/**
- * Single info row inside a `FitCard` — leading icon (16dp) + secondary text.
- * Mirrors Swift `FitCardRow`.
- */
-@Composable
-fun FitCardRow(
-    icon: ImageVector,
-    text: String,
-    modifier: Modifier = Modifier
-) {
-    val theme = LocalFitTheme.current
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = theme.textSecondary,
-            modifier = Modifier.size(FitSize.iconMd)
-        )
-        Spacer(modifier = Modifier.width(FitSpacing.sp2))
-        Text(
-            text = text,
-            color = theme.textSecondary,
-            style = FitFont.body2
-        )
-    }
-}

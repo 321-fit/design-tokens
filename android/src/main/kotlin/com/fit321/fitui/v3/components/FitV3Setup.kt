@@ -1,11 +1,6 @@
 package com.fit321.fitui.v3.components
 
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,15 +30,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -144,69 +133,6 @@ fun FitStepQuestion(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             )
         }
-    }
-}
-
-/**
- * `.cd-pf-ph` — an empty slot on a card being built, dashed so it reads as "still to come".
- * [focused] breathes it: the slot the current step fills.
- */
-@Composable
-fun FitDraftSlot(
-    text: String,
-    modifier: Modifier = Modifier,
-    focused: Boolean = false,
-) {
-    val palette = LocalFitV3Palette.current
-    Box(
-        modifier = modifier
-            .fitBreathing(focused, RoundedCornerShape(12.dp))
-            .height(FitV3Geometry.draftSlotHeight)
-            .fitDashedOutline(palette.draftSlotEdge, if (focused) 12.dp else FitV3Geometry.draftSlotHeight / 2)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text = text, style = FitV3Type.draftSlot, color = palette.textTertiary)
-    }
-}
-
-/**
- * The avatar of a card being built when it is also the photo control: the camera badge says a
- * tap changes the picture (`.ob-av-tap`).
- */
-@Composable
-fun FitCardPhoto(
-    initials: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    imageUrl: String? = null,
-    focused: Boolean = false,
-    size: Dp = FitV3Geometry.profileCompactAvatar,
-) {
-    val palette = LocalFitV3Palette.current
-    Box(modifier = modifier.size(size)) {
-        Box(
-            modifier = Modifier
-                .fitBreathing(focused, CircleShape)
-                .clip(CircleShape)
-                .clickable { onClick() },
-        ) {
-            FitV3Avatar(
-                initials = initials,
-                size = size,
-                imageUrl = imageUrl,
-                plate = FitV3AvatarPlate.Brand,
-            )
-        }
-        PhotoBadge(
-            icon = R.drawable.ic_fit_camera,
-            size = FitV3Geometry.cardPhotoBadge,
-            iconSize = 13.dp,
-            ink = palette.unreadInk,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .offset(x = 2.dp, y = 2.dp),
-        )
     }
 }
 
@@ -456,46 +382,6 @@ fun FitShowcase(
                 .rotate(-3f)
                 .shadow(30.dp, RoundedCornerShape(FitV3Geometry.panelRadius), clip = false),
         ) { card() }
-    }
-}
-
-private fun Modifier.fitDashedOutline(color: Color, radius: Dp): Modifier = drawBehind {
-    val r = radius.toPx()
-    drawRoundRect(
-        color = color,
-        cornerRadius = CornerRadius(r, r),
-        style = Stroke(
-            width = 1.dp.toPx(),
-            pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())),
-        ),
-    )
-}
-
-/** `.cd-pf-focus` — a slow teal ring that says "your answer lands here". */
-@Composable
-private fun Modifier.fitBreathing(on: Boolean, shape: androidx.compose.ui.graphics.Shape): Modifier {
-    if (!on) return this
-    val transition = rememberInfiniteTransition(label = "breathe")
-    val pulse by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "pulse",
-    )
-    val density = LocalDensity.current
-    val color = LocalFitV3Palette.current.focusRing
-    val ring = with(density) { 4.dp.toPx() } * pulse
-    return drawBehind {
-        if (ring > 0f) {
-            val outline = shape.createOutline(
-                size.copy(width = size.width + ring, height = size.height + ring),
-                layoutDirection,
-                this,
-            )
-            translate(-ring / 2, -ring / 2) {
-                drawOutline(outline, color.copy(alpha = color.alpha * pulse), style = Stroke(width = ring))
-            }
-        }
     }
 }
 
