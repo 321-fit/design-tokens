@@ -13,7 +13,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.fit321.fitui.theme.LocalFitTheme
-import com.fit321.fitui.tokens.FitColors
 import com.fit321.fitui.tokens.FitRadius
 
 // ============================================================================
@@ -38,9 +37,7 @@ enum class FitProgressTone { Brand, Warning, Neutral }
 enum class FitProgressTrack { Surface, Divider }
 
 /**
- * Why this exists next to [FitSpotCounter]: that one is a *capacity* bar and owns a
- * centred "X of Y spots" label, so it cannot sit inside a dense row that already
- * carries its own counter line. This is the bar alone.
+ * The bar alone, for a dense row that already carries its own counter line.
  *
  * @param progress fraction in `0f..1f`; values outside are clamped rather than drawn.
  */

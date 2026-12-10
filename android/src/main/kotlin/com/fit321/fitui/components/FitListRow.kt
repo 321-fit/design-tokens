@@ -40,8 +40,7 @@ import com.fit321.designtokens.R
  *
  * Every part of it is a slot or a token, which is what a row in the wild turns out to need:
  * a status pill beside the title, a second line that is not a string, a surface that is not
- * the default one. [FitSettingsCard] is the same row with the decisions already made — reach
- * for it when a settings list wants exactly its shape, and for this when it does not.
+ * the default one.
  */
 @Composable
 fun FitListRow(
