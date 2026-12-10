@@ -7,7 +7,6 @@ import androidx.compose.ui.unit.dp
  * 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48).
  */
 object FitSpacing {
-    val sp0   = 0.dp
     val sp0_5 = 2.dp
     val sp1   = 4.dp
     val sp1_5 = 6.dp
@@ -38,11 +37,9 @@ object FitRadius {
     val r14  = 14.dp
     val r16  = 16.dp
     val r20  = 20.dp
-    val r28  = 28.dp
     val full = 9999.dp
 
     // Semantic aliases
-    val xs   = r4
     val sm   = r8
     val md   = r12
     val lg   = r16
@@ -51,7 +48,6 @@ object FitRadius {
     val button       = 99.dp
     val input        = r12
     val card         = r16
-    val sheet        = r16
     val settingsCard = r16
     val badge        = r6
     val selectRow    = r8
@@ -95,7 +91,6 @@ object FitSize {
 
     // Select row
     val selectRowCheck = 22.dp
-    val selectRowDot = 10.dp
 
     // Checkbox
     val checkboxSize = 22.dp
@@ -109,10 +104,4 @@ object FitSize {
     val stepperHeight = 48.dp
     val stepperButton = 48.dp
 
-    // Toast/Snackbar
-    val toastIcon = 16.dp
-    val snackbarDot = 6.dp
-
-    // Password eye
-    val eyeIcon = 18.dp
 }
