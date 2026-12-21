@@ -16,7 +16,11 @@ base {
 
 android {
     namespace = "com.fit321.designtokens"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = 24
@@ -42,12 +46,15 @@ kotlin {
 
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.compose.ui:ui:1.9.4")
-    implementation("androidx.compose.ui:ui-text-google-fonts:1.9.4")
-    implementation("androidx.compose.foundation:foundation:1.9.4")
-    implementation("androidx.compose.material3:material3:1.3.2")
+    // Same BOM as the app: a component compiled against another Compose than the one it runs
+    // with calls methods whose signatures moved (ModalBottomSheet in material3 1.5).
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-text-google-fonts")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended:1.7.6")
-    implementation("androidx.compose.animation:animation:1.9.4")
+    implementation("androidx.compose.animation:animation")
     // Avatars take a URL, mirroring SwiftUI's AsyncImage in FitAvatar. Coil reads the
     // consumer app's ImageLoader, so a host that registers extra decoders keeps them.
     implementation("io.coil-kt:coil-compose:2.7.0")
