@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.nativePaint
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.background
@@ -62,7 +63,7 @@ fun Modifier.fitV3Lift(shape: Shape): Modifier = drawBehind {
         LIFT_LAYERS.forEach { layer ->
             val paint = Paint().apply {
                 color = Color.Transparent
-                asFrameworkPaint().setShadowLayer(layer.blur.toPx(), 0f, layer.dy.toPx(), layer.color.toArgb())
+                nativePaint.setShadowLayer(layer.blur.toPx(), 0f, layer.dy.toPx(), layer.color.toArgb())
             }
             canvas.drawPath(path, paint)
         }
