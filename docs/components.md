@@ -1135,6 +1135,7 @@ are ambiguous at every call that passes neither.
 
 **Optional props:**
 - `count: ((Option) -> Int?)?` — when set, appended to the label as ` (N)` for tabs that show a counter (e.g. "Archived (3) / Blocked (2)"). `nil` returned for an option means "no counter for this one".
+- `optionTestTag: ((Option) -> String)?` (Android v3 `FitV3Form.kt`) — a test tag on each tab, e.g. `auth.signin.mode.email`, so UI tests can tap one option rather than only find the group. Default `null`: no per-tab tags.
 
 **Variants:** none — always single-select pill switcher. Container is full-width by default (caller wraps in horizontal padding).
 
