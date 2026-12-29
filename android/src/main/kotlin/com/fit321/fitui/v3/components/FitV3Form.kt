@@ -1,5 +1,6 @@
 package com.fit321.fitui.v3.components
 
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,6 +38,8 @@ fun <T> FitSegmented(
     selected: T,
     onSelectedChange: (T) -> Unit,
     modifier: Modifier = Modifier,
+    /** Test tag for each option, so UI tests can tap one tab rather than only find the group. */
+    optionTestTag: ((T) -> String)? = null,
     label: (T) -> String,
 ) {
     val palette = LocalFitV3Palette.current
@@ -63,6 +66,7 @@ fun <T> FitSegmented(
                         },
                     )
                     .clickable { onSelectedChange(option) }
+                    .then(optionTestTag?.let { Modifier.testTag(it(option)) } ?: Modifier)
                     .padding(vertical = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
