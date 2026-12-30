@@ -53,6 +53,8 @@ fun FitInput(
     placeholder: String? = null,
     hint: String? = null,
     errorText: String? = null,
+    /** Red edge without a message under the box, for a form that says what is wrong elsewhere. */
+    isError: Boolean = false,
     counterMax: Int? = null,
     enabled: Boolean = true,
     singleLine: Boolean = true,
@@ -69,7 +71,7 @@ fun FitInput(
     val focused by interaction.collectIsFocusedAsState()
     val shape = RoundedCornerShape(FitV3Geometry.fieldRadius)
     val edge = when {
-        errorText != null -> palette.textError
+        errorText != null || isError -> palette.textError
         focused -> LocalFitV3Palette.current.accent
         else -> null
     }
@@ -240,7 +242,10 @@ fun FitSelectField(
     optionalLabel: String = "optional",
     placeholder: String? = null,
     hint: String? = null,
+    isError: Boolean = false,
     leading: (@Composable () -> Unit)? = null,
+    /** Replaces the chevron, e.g. a down arrow for a field that opens a wheel in place. */
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val palette = LocalFitV3Palette.current
     val shape = RoundedCornerShape(FitV3Geometry.fieldRadius)
@@ -267,7 +272,7 @@ fun FitSelectField(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = FitV3Geometry.fieldHeight)
-                .fitV3Surface(shape = shape, hairline = palette.surfaceHairline)
+                .fitV3Surface(shape = shape, hairline = if (isError) palette.textError else palette.surfaceHairline)
                 .clip(shape)
                 .clickable {
                     // The keyboard goes before whatever this opens arrives: a sheet sliding up
@@ -294,7 +299,13 @@ fun FitSelectField(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            FitRowChevron()
+            if (trailing != null) {
+                CompositionLocalProvider(LocalContentColor provides palette.textTertiary) {
+                    trailing()
+                }
+            } else {
+                FitRowChevron()
+            }
         }
         if (hint != null) {
             Text(
