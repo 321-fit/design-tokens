@@ -1,6 +1,7 @@
 package com.fit321.fitui.v3.theme
 
-import androidx.compose.foundation.text.LocalAutofillHighlightColor
+import androidx.compose.foundation.text.LocalAutofillHighlightBrush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
@@ -27,7 +28,7 @@ fun FitV3Theme(
     CompositionLocalProvider(
         LocalFitV3Palette provides FitV3Colors.of(look),
         LocalFitV3Active provides true,
-        LocalAutofillHighlightColor provides Color.Transparent,
+        LocalAutofillHighlightBrush provides SolidColor(Color.Transparent),
     ) {
         content()
     }

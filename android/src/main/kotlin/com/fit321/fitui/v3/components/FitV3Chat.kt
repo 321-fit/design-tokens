@@ -1,5 +1,6 @@
 package com.fit321.fitui.v3.components
 
+import com.fit321.fitui.text.rememberSyncedTextFieldState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -297,13 +298,11 @@ fun FitChatComposer(
             contentAlignment = Alignment.CenterStart,
         ) {
             BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = false,
+                state = rememberSyncedTextFieldState(value, onValueChange),
                 textStyle = FitV3Type.fieldText.copy(color = palette.textPrimary),
                 cursorBrush = SolidColor(palette.textPrimary),
                 modifier = Modifier.fillMaxWidth(),
-                decorationBox = { inner ->
+                decorator = { inner ->
                     if (value.isEmpty() && placeholder != null) {
                         Text(
                             text = placeholder,

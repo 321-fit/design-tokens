@@ -1,5 +1,9 @@
 package com.fit321.fitui.v3.components
 
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import com.fit321.fitui.text.rememberSyncedTextFieldState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.fit321.fitui.tokens.FitColors
 import com.fit321.fitui.v3.theme.LocalFitV3Palette
@@ -55,7 +58,10 @@ fun FitInput(
     singleLine: Boolean = true,
     minLines: Int = 1,
     keyboardType: KeyboardType = KeyboardType.Text,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
+    /** What may be typed (digits only, a length cap), applied as the keys land. */
+    inputTransformation: InputTransformation? = null,
+    /** How the stored text is shown (a phone grid, card groups) without changing it. */
+    outputTransformation: OutputTransformation? = null,
     leading: (@Composable () -> Unit)? = null,
 ) {
     val palette = LocalFitV3Palette.current
@@ -99,18 +105,21 @@ fun FitInput(
             contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart,
         ) {
             BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
+                state = rememberSyncedTextFieldState(value, onValueChange),
                 enabled = enabled,
-                singleLine = singleLine,
-                minLines = minLines,
+                lineLimits = if (singleLine) {
+                    TextFieldLineLimits.SingleLine
+                } else {
+                    TextFieldLineLimits.MultiLine(minHeightInLines = minLines)
+                },
+                inputTransformation = inputTransformation,
+                outputTransformation = outputTransformation,
                 textStyle = FitV3Type.fieldText.copy(color = palette.textPrimary),
                 cursorBrush = SolidColor(LocalFitV3Palette.current.accent),
                 interactionSource = interaction,
                 keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-                visualTransformation = visualTransformation,
                 modifier = Modifier.fillMaxWidth(),
-                decorationBox = { inner ->
+                decorator = { inner ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -193,9 +202,8 @@ fun FitSearchField(
         )
         Box(modifier = Modifier.weight(1f)) {
             BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
+                state = rememberSyncedTextFieldState(value, onValueChange),
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = FitV3Type.fieldText.copy(color = palette.textPrimary),
                 cursorBrush = SolidColor(LocalFitV3Palette.current.accent),
                 modifier = Modifier.fillMaxWidth(),

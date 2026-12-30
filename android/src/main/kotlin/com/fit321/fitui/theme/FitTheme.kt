@@ -1,6 +1,7 @@
 package com.fit321.fitui.theme
 
-import androidx.compose.foundation.text.LocalAutofillHighlightColor
+import androidx.compose.foundation.text.LocalAutofillHighlightBrush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -120,7 +121,7 @@ fun FitTheme(
         // theme it reads as damage rather than as feedback. The field already shows its own
         // state. (Compose draws this itself since 1.8 — the platform's `autofilledHighlight`
         // theme attribute has no effect on it.)
-        LocalAutofillHighlightColor provides Color.Transparent,
+        LocalAutofillHighlightBrush provides SolidColor(Color.Transparent),
     ) {
         content()
     }

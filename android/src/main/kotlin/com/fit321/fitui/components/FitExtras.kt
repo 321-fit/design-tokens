@@ -1,5 +1,10 @@
 package com.fit321.fitui.components
 
+import androidx.compose.foundation.text.BasicSecureTextField
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import com.fit321.fitui.text.rememberSyncedTextFieldState
 import com.fit321.fitui.theme.LocalFitSkin
 import com.fit321.fitui.theme.FitInk
 import androidx.compose.foundation.background
@@ -30,8 +35,6 @@ import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fit321.designtokens.R
@@ -119,54 +122,70 @@ fun FitInput(
                 FitInputContent.NewPassword -> ContentType.NewPassword
                 FitInputContent.None -> null
             }
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                enabled = enabled,
-                singleLine = true,
-                // Fills the 56dp row, not just the line of text. A text field sized to its
-                // own content leaves ~16dp of dead pixels above and below inside a box that
-                // looks entirely tappable: aiming at the top of the field did nothing, which
-                // reads as the screen ignoring you rather than as a small target.
-                modifier = Modifier
-                    .fillMaxSize()
-                    .then(
-                        if (autofill != null) {
-                            Modifier.semantics { contentType = autofill }
-                        } else {
-                            Modifier
+            val fieldModifier = Modifier
+                .fillMaxSize()
+                .then(
+                    if (autofill != null) {
+                        Modifier.semantics { contentType = autofill }
+                    } else {
+                        Modifier
+                    }
+                )
+            val fieldState = rememberSyncedTextFieldState(value, onValueChange)
+            val textStyle = FitFont.body1.copy(color = theme.textPrimary)
+            val cursor = androidx.compose.ui.graphics.SolidColor(FitInk.blue)
+            val decorator = TextFieldDecorator { inner ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                        if (value.isEmpty() && placeholder != null) {
+                            Text(placeholder, style = FitFont.body1, color = theme.textPlaceholder)
                         }
-                    ),
-                textStyle = FitFont.body1.copy(color = theme.textPrimary),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(FitInk.blue),
-                visualTransformation = if (showSecure) PasswordVisualTransformation() else VisualTransformation.None,
-                keyboardOptions = KeyboardOptions(keyboardType = kbType),
-                decorationBox = { inner ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                            if (value.isEmpty() && placeholder != null) {
-                                Text(placeholder, style = FitFont.body1, color = theme.textPlaceholder)
-                            }
-                            inner()
-                        }
-                        // A masked field with no way to unmask it is a field people retype from
-                        // scratch after every slip. The state existed and nothing ever flipped it.
-                        if (isSecure) {
-                            Icon(
-                                painter = painterResource(
-                                    if (showSecure) R.drawable.ic_fit_eye_off else R.drawable.ic_fit_eye
-                                ),
-                                contentDescription = null,
-                                tint = theme.textTertiary,
-                                modifier = Modifier
-                                    .padding(start = FitSpacing.sp2)
-                                    .size(FitSize.iconLg)
-                                    .clickable { showSecure = !showSecure }
-                            )
-                        }
+                        inner()
+                    }
+                    // A masked field with no way to unmask it is a field people retype from
+                    // scratch after every slip. The state existed and nothing ever flipped it.
+                    if (isSecure) {
+                        Icon(
+                            painter = painterResource(
+                                if (showSecure) R.drawable.ic_fit_eye_off else R.drawable.ic_fit_eye
+                            ),
+                            contentDescription = null,
+                            tint = theme.textTertiary,
+                            modifier = Modifier
+                                .padding(start = FitSpacing.sp2)
+                                .size(FitSize.iconLg)
+                                .clickable { showSecure = !showSecure }
+                        )
                     }
                 }
-            )
+            }
+            // Fills the 56dp row, not just the line of text. A text field sized to its own content
+            // leaves ~16dp of dead pixels above and below inside a box that looks entirely tappable:
+            // aiming at the top of the field did nothing, which reads as the screen ignoring you.
+            if (isSecure) {
+                // A real secure field: the keyboard stops learning the password and the masking
+                // is the platform's, while the eye still flips it to readable.
+                BasicSecureTextField(
+                    state = fieldState,
+                    enabled = enabled,
+                    textObfuscationMode = if (showSecure) TextObfuscationMode.Hidden else TextObfuscationMode.Visible,
+                    modifier = fieldModifier,
+                    textStyle = textStyle,
+                    cursorBrush = cursor,
+                    decorator = decorator,
+                )
+            } else {
+                BasicTextField(
+                    state = fieldState,
+                    enabled = enabled,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    modifier = fieldModifier,
+                    textStyle = textStyle,
+                    cursorBrush = cursor,
+                    keyboardOptions = KeyboardOptions(keyboardType = kbType),
+                    decorator = decorator,
+                )
+            }
         }
         if (isError && errorText != null) {
             Text(errorText, style = FitFont.caption, color = FitInk.red)
