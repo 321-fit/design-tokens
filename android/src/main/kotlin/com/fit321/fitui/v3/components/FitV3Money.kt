@@ -1,5 +1,7 @@
 package com.fit321.fitui.v3.components
 
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import com.fit321.fitui.text.rememberSyncedTextFieldState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.size
@@ -181,9 +183,8 @@ fun FitMoneyHero(
                 )
             } else {
                 BasicTextField(
-                    value = amount,
-                    onValueChange = onAmountChange,
-                    singleLine = true,
+                    state = rememberSyncedTextFieldState(amount, onAmountChange),
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     textStyle = FitV3Type.moneyHero.copy(color = palette.textPrimary),
                     cursorBrush = SolidColor(LocalFitV3Palette.current.accent),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -191,7 +192,7 @@ fun FitMoneyHero(
                         .width(IntrinsicSize.Min)
                         .widthIn(min = 120.dp)
                         .alignByBaseline(),
-                    decorationBox = { inner ->
+                    decorator = { inner ->
                         if (amount.isEmpty() && amountPlaceholder != null) {
                             Text(
                                 text = amountPlaceholder,
